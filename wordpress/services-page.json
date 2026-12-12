@@ -1,0 +1,50 @@
+[
+  {
+    "key": "group_vestage_services_page",
+    "title": "Services \u2014 Page content",
+    "fields": [
+      {
+        "key": "field_vestage_services_page_image",
+        "name": "services_page_image",
+        "label": "Hero image",
+        "type": "image",
+        "return_format": "id"
+      },
+      {
+        "key": "field_vestage_services_page_cta",
+        "name": "services_page_cta",
+        "label": "Enquiry heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_services_page_summary",
+        "name": "services_page_summary",
+        "label": "Enquiry introduction",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_services_page_label",
+        "name": "services_page_label",
+        "label": "Enquiry button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_services_page_url",
+        "name": "services_page_url",
+        "label": "Enquiry button destination",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "0"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true
+  }
+]

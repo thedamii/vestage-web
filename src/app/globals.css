@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --brand-black: #000000;
+  --brand-green: #0b2e26;
+  --brand-cream: #f2eec0;
+  --brand-white: #ffffff;
+  --background: var(--brand-white);
+  --foreground: var(--brand-black);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-site);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-site), sans-serif;
+}

@@ -1,0 +1,93 @@
+.feature {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 12% 85%, #39604b 0%, transparent 51%),
+    linear-gradient(112deg, #183e32, var(--brand-green) 64%, #081f1b);
+  color: white;
+}
+.feature::after {
+  content: "";
+  position: absolute;
+  right: -12rem;
+  bottom: -27rem;
+  z-index: -1;
+  width: 39rem;
+  height: 39rem;
+  border: 1px solid rgb(242 238 192 / 14%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3rem rgb(242 238 192 / 2%), 0 0 0 6rem rgb(242 238 192 / 2%);
+}
+.aboutAnchor { position: absolute; top: 0; left: 0; scroll-margin-top: 5rem; }
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(3rem, 7vw, 7.5rem);
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: clamp(4rem, 6vw, 6.5rem) var(--gutter);
+}
+.portrait {
+  position: relative;
+  isolation: isolate;
+  width: 88%;
+  max-width: 24rem;
+  margin: 0 auto;
+}
+.aperture, .portrait::before, .portrait::after { border-radius: 50% 50% .5rem .5rem / 40% 40% .5rem .5rem; }
+.portrait::before, .portrait::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -.85rem .85rem .85rem -.85rem;
+  border: 1px solid rgb(242 238 192 / 53%);
+}
+.portrait::after {
+  inset: 1rem -1rem -1rem 1rem;
+  border: 0;
+  background: linear-gradient(145deg, #aaab68, var(--brand-cream));
+}
+.aperture { overflow: hidden; aspect-ratio: 4 / 4.8; background: var(--green-raised); }
+.aperture img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait figcaption {
+  position: absolute;
+  bottom: .75rem;
+  left: .75rem;
+  padding: .22rem .5rem;
+  font-size: .65rem;
+  background: rgb(11 46 38 / 88%);
+  border-radius: .25rem;
+}
+.eyebrow { display: flex; gap: .7rem; align-items: center; font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ""; width: 2.25rem; height: 1px; background: currentColor; }
+.feature .copy h2 { margin: 1.2rem 0; max-width: 17ch; font-size: clamp(2.5rem, 4.7vw, 4.5rem); line-height: 1.04; }
+.copy h2 em { display: block; font-family: Georgia, serif; font-weight: 400; color: var(--accent); }
+.summary { max-width: 47ch; color: var(--on-green); font-size: 1.0225rem; line-height: 1.7; white-space: pre-line; }
+.link { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .9rem; margin-top: 1.5rem; font-size: .84rem; font-weight: 550; }
+.link span { display: grid; place-items: center; width: 2.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: var(--green); transition: transform 250ms ease; }
+.link:hover span { transform: translate(2px, -2px); }
+.feature .copy a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .feature[data-entered] .aperture { animation: openArch 1000ms cubic-bezier(.18,.75,.22,1) both; }
+  .feature[data-entered] .aperture img { animation: settlePhoto 1150ms ease-out both; }
+  .feature[data-entered] .copy > * { animation: liftCopy 750ms cubic-bezier(.22,.72,.21,1) both; }
+  .feature[data-entered] .copy h2 { animation-delay: 90ms; }
+  .feature[data-entered] .summary { animation-delay: 170ms; }
+  .feature[data-entered] .link { animation-delay: 240ms; }
+}
+@keyframes openArch { from { clip-path: inset(0 0 60% 0); } to { clip-path: inset(0); } }
+@keyframes settlePhoto { from { transform: scale(1.09); } to { transform: scale(1); } }
+@keyframes liftCopy { from { opacity: .1; transform: translateY(1.2rem); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 700px) {
+  .inner { grid-template-columns: minmax(0, 1fr); gap: 2.9rem; }
+  .portrait { width: 78%; max-width: 19rem; }
+  .aperture { aspect-ratio: 1.08; }
+  .copy { max-width: 33rem; margin: 0 auto; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link span { transition: none; }
+  .link:hover span { transform: none; }
+}

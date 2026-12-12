@@ -1,0 +1,21 @@
+.main { background:#fafafa; }
+.hero,.estate { background:var(--green); color:white; }
+.hero { padding:clamp(8rem,13vw,11rem) 0 clamp(4rem,7vw,6rem); background:radial-gradient(ellipse at top right,#215546,transparent 58%),var(--green); }
+.hero > div,.bar > div,.layout { width:min(77rem,90%); margin:auto; }
+.hero small { color:var(--accent); text-transform:uppercase; letter-spacing:.1em; }
+.hero h1,.consult h2 { letter-spacing:-.045em; font-weight:500; line-height:1.08; }
+.hero h1 { max-width:18ch; font-size:clamp(2.5rem,5vw,4.5rem); margin:1rem 0; }
+.hero p,.consult p { max-width:60ch; line-height:1.65; }
+.hero a,.consult a { display:inline-block; padding:.7rem 1.3rem; margin-top:1.5rem; background:var(--accent); color:var(--green); border-radius:2rem; }
+.bar { position:sticky; top:5rem; z-index:2; background:#fffffff2; border-bottom:1px solid var(--line); }
+.bar > div,.paging { display:flex; gap:.7rem; align-items:center; padding:.85rem 0; overflow-x:auto; }
+.bar a,.layout aside a { display:inline-block; white-space:nowrap; padding:.4rem .8rem; font-size:.875rem; border-radius:2rem; }
+.main a[aria-current=true] { background:var(--green); color:white; }
+.layout { display:grid; grid-template-columns:minmax(0,3fr) minmax(14rem,1fr); gap:2rem; align-items:start; padding:4rem 0; }
+.layout h2 { font-size:1.25rem; margin-bottom:1rem; }.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; margin:1.25rem 0; }
+.layout aside section { padding:1.4rem; background:white; border:1px solid var(--line); border-radius:1rem; margin-bottom:1rem; }
+.layout aside a { white-space:normal; }.layout aside a:hover,.paging a:hover { text-decoration:underline; }
+.layout aside .estate { background:var(--green); }.estate a { color:var(--accent); }
+.consult { text-align:center; background:white; padding:5rem 1.5rem; }.consult h2 { font-size:clamp(1.8rem,3vw,2.8rem); }.consult p { margin:1rem auto; }
+@media(max-width:850px){.layout { grid-template-columns:1fr; }.bar { top:4rem; }}
+@media(max-width:580px){.grid { grid-template-columns:1fr; }}

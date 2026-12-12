@@ -1,0 +1,8 @@
+.screen { position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0b2e26; }
+.logo { width:clamp(6rem,14vw,9rem);aspect-ratio:1;background:url('/brand/vestage-white.png') center/contain no-repeat;animation:breathe 1.5s ease-in-out infinite alternate; }
+.track { position:absolute;inset:auto 0 0;height:4px;background:#ffffff26;overflow:hidden; }
+.track::after { content:"";display:block;width:40%;height:100%;background:#f2eec0;animation:travel 1.35s ease-in-out infinite; }
+@keyframes travel {from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@keyframes breathe {from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.logo,.track::after{animation:none}}
+ 

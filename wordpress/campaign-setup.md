@@ -1,0 +1,8 @@
+# Estate marketing campaigns
+
+1. In WordPress, open Plugins → Add New → Upload Plugin. Upload vestage-campaigns.zip and activate **Vestage Campaign Enquiries**. Activation creates the private entries table. The existing campaign post type and hero field group must already be active.
+2. Go to ACF → Tools → Import Field Groups and import campaign-landing.json. It adds optional marketing fields to Campaign posts. Keep the existing hero_headline and hero_summary fields.
+3. Generate a random secret, for example with `openssl rand -hex 32`. Set it as the server-only environment variable `VESTAGE_LEAD_KEY` on the Next.js host. In WordPress wp-config.php, before the stop-editing line, add `define('VESTAGE_LEAD_KEY', 'your-generated-secret');` using the identical value. Keep the existing HTTPS WORDPRESS_URL and restart Next.js. The web server must forward the Authorization header to WordPress.
+4. In Campaigns, edit an existing campaign or choose **Duplicate as draft**. Enter a unique title and slug, hero headline and summary. Set the estate name, hero photograph, estate detail ID (for example amber-hills), highlights, enquiry text and button. Publish and share the frontend URL /campaigns/your-slug.
+5. Submit a test enquiry there, then check **Campaigns → Enquiries** as a WordPress administrator. Entries include the campaign slug, contact details, message and UTC timestamp.
+6. For CRM integration, a WordPress plugin can subscribe to `vestage_campaign_enquiry_created`. The action receives the entry ID and saved row including the campaign ID. Use the entry ID as the CRM deduplication key and queue outbound delivery and retries within WordPress. No CRM is connected by default.

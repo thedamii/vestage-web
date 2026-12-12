@@ -1,0 +1,122 @@
+[
+  {
+    "key": "group_vestage_home_inspections_faq",
+    "title": "Home — Site inspections and buyer questions",
+    "fields": [
+      {
+        "key": "field_vestage_inspection_eyebrow",
+        "label": "Inspection section label",
+        "name": "inspection_eyebrow",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_inspection_headline",
+        "label": "Inspection heading",
+        "name": "inspection_headline",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_inspection_summary",
+        "label": "Inspection copy",
+        "name": "inspection_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_inspection_image",
+        "label": "Inspection photograph",
+        "name": "inspection_image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_inspection_button_label",
+        "label": "Inspection button label",
+        "name": "inspection_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_inspection_button_url",
+        "label": "Inspection button destination",
+        "name": "inspection_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path such as /campaigns/december-inspection, or #buyer-questions."
+      },
+      {
+        "key": "field_vestage_faq_headline",
+        "label": "FAQ heading",
+        "name": "faq_headline",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_faq_question_1",
+        "label": "Question 1",
+        "name": "faq_question_1",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_faq_answer_1",
+        "label": "Answer 1",
+        "name": "faq_answer_1",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_faq_question_2",
+        "label": "Question 2",
+        "name": "faq_question_2",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_faq_answer_2",
+        "label": "Answer 2",
+        "name": "faq_answer_2",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_faq_question_3",
+        "label": "Question 3",
+        "name": "faq_question_3",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_faq_answer_3",
+        "label": "Answer 3",
+        "name": "faq_answer_3",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

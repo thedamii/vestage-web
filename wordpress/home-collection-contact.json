@@ -1,0 +1,209 @@
+[
+  {
+    "key": "group_vestage_home_collection_contact",
+    "title": "Home — Collection, navigation and contact",
+    "fields": [
+      {
+        "key": "field_vestage_collection_nav_label",
+        "label": "Collection navigation label",
+        "name": "collection_nav_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_collection_nav_url",
+        "label": "Collection navigation destination",
+        "name": "collection_nav_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #collection or #visit."
+      },
+      {
+        "key": "field_vestage_visit_nav_label",
+        "label": "Visit navigation label",
+        "name": "visit_nav_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_visit_nav_url",
+        "label": "Visit navigation destination",
+        "name": "visit_nav_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #collection or #visit."
+      },
+      {
+        "key": "field_vestage_collection_headline",
+        "label": "Collection heading",
+        "name": "collection_headline",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_collection_summary",
+        "label": "Collection introduction",
+        "name": "collection_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_property_1_title",
+        "label": "Property 1 title",
+        "name": "property_1_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_property_1_summary",
+        "label": "Property 1 description",
+        "name": "property_1_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_property_1_image",
+        "label": "Property 1 photograph",
+        "name": "property_1_image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_property_1_button_label",
+        "label": "Property 1 link label",
+        "name": "property_1_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_property_1_button_url",
+        "label": "Property 1 link destination",
+        "name": "property_1_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #collection or #visit."
+      },
+      {
+        "key": "field_vestage_property_2_title",
+        "label": "Property 2 title",
+        "name": "property_2_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_property_2_summary",
+        "label": "Property 2 description",
+        "name": "property_2_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_property_2_image",
+        "label": "Property 2 photograph",
+        "name": "property_2_image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_property_2_button_label",
+        "label": "Property 2 link label",
+        "name": "property_2_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_property_2_button_url",
+        "label": "Property 2 link destination",
+        "name": "property_2_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #collection or #visit."
+      },
+      {
+        "key": "field_vestage_faq_summary",
+        "label": "FAQ introduction",
+        "name": "faq_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_visit_headline",
+        "label": "Viewing invitation heading",
+        "name": "visit_headline",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_visit_summary",
+        "label": "Viewing invitation copy",
+        "name": "visit_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_visit_button_label",
+        "label": "Viewing invitation button label",
+        "name": "visit_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_visit_button_url",
+        "label": "Viewing invitation button destination",
+        "name": "visit_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #collection or #visit."
+      },
+      {
+        "key": "field_vestage_footer_company",
+        "label": "Footer company name",
+        "name": "footer_company",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_email",
+        "label": "Public contact email",
+        "name": "footer_email",
+        "type": "email",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_phone",
+        "label": "Public contact phone",
+        "name": "footer_phone",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter the number as visitors should see it, including the country code."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

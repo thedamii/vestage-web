@@ -1,0 +1,61 @@
+[
+  {
+    "key": "group_vestage_team_page",
+    "title": "Team \u2014 Page enquiry",
+    "fields": [
+      {
+        "key": "field_vestage_team_page_enquiry_heading",
+        "name": "team_page_enquiry_heading",
+        "label": "Enquiry heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_team_page_button_label",
+        "name": "team_page_button_label",
+        "label": "Button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_team_page_button_url",
+        "name": "team_page_button_url",
+        "label": "Button destination",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_team_page_eyebrow",
+        "name": "team_page_eyebrow",
+        "label": "Introduction badge",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_team_page_enquiry_eyebrow",
+        "name": "team_page_enquiry_eyebrow",
+        "label": "Enquiry badge",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_team_page_enquiry_intro",
+        "name": "team_page_enquiry_intro",
+        "label": "Enquiry description",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_team_page_call_label",
+        "name": "team_page_call_label",
+        "label": "Call button label",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "0"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true
+  }
+]

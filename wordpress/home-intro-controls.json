@@ -1,0 +1,101 @@
+[
+  {
+    "key": "group_vestage_home_intro_controls",
+    "title": "Home — Header controls and introduction",
+    "fields": [
+      {
+        "key": "field_vestage_header_nav_label",
+        "label": "Primary navigation label",
+        "name": "header_nav_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_header_nav_url",
+        "label": "Primary navigation destination",
+        "name": "header_nav_url",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_header_button_label",
+        "label": "Header button label",
+        "name": "header_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_header_button_url",
+        "label": "Header button destination",
+        "name": "header_button_url",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_hero_eyebrow",
+        "label": "Hero section label",
+        "name": "hero_eyebrow",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_intro_eyebrow",
+        "label": "Introduction section label",
+        "name": "intro_eyebrow",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_intro_headline",
+        "label": "Introduction heading",
+        "name": "intro_headline",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_intro_summary",
+        "label": "Introduction copy",
+        "name": "intro_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_intro_image",
+        "label": "Introduction photograph",
+        "name": "intro_image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_intro_button_label",
+        "label": "Introduction button label",
+        "name": "intro_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_intro_button_url",
+        "label": "Introduction button destination",
+        "name": "intro_button_url",
+        "type": "text",
+        "required": 0
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

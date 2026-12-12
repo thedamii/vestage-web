@@ -1,0 +1,763 @@
+[
+  {
+    "key": "group_vestage_estates_portfolio",
+    "title": "Estates — Portfolio",
+    "fields": [
+      {
+        "key": "field_vestage_portfolio_tab_overview",
+        "label": "Overview",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_portfolio_image",
+        "label": "Portfolio hero photograph",
+        "name": "portfolio_image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_portfolio_eyebrow",
+        "label": "Portfolio section label",
+        "name": "portfolio_eyebrow",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_1_label",
+        "label": "Figure 1 label — Estate profiles",
+        "name": "portfolio_stat_1_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_2_label",
+        "label": "Figure 2 label — Home types",
+        "name": "portfolio_stat_2_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_3_label",
+        "label": "Figure 3 label — Listed available",
+        "name": "portfolio_stat_3_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_4_label",
+        "label": "Figure 4 label — Listed sold out",
+        "name": "portfolio_stat_4_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_filter_all_label",
+        "label": "Filter label — All estates",
+        "name": "portfolio_filter_all_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_filter_available_label",
+        "label": "Filter label — Available",
+        "name": "portfolio_filter_available_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_filter_sold_label",
+        "label": "Filter label — Sold out",
+        "name": "portfolio_filter_sold_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_1",
+        "label": "Estate 1",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_1_title",
+        "name": "estate_1_title",
+        "label": "Estate 1 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_slug",
+        "name": "estate_1_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "amber-hills",
+        "instructions": "Leave empty to use amber-hills. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_1_summary",
+        "name": "estate_1_summary",
+        "label": "Estate 1 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_1_image",
+        "name": "estate_1_image",
+        "label": "Estate 1 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_1_status",
+        "name": "estate_1_status",
+        "label": "Estate 1 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_availability",
+        "label": "Estate 1 — Portfolio availability",
+        "name": "estate_1_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_1_type",
+        "name": "estate_1_type",
+        "label": "Estate 1 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_area",
+        "name": "estate_1_area",
+        "label": "Estate 1 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_tenure",
+        "name": "estate_1_tenure",
+        "label": "Estate 1 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_location",
+        "name": "estate_1_location",
+        "label": "Estate 1 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_button_label",
+        "name": "estate_1_button_label",
+        "label": "Estate 1 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_button_url",
+        "name": "estate_1_button_url",
+        "label": "Estate 1 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_2",
+        "label": "Estate 2",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_2_title",
+        "name": "estate_2_title",
+        "label": "Estate 2 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_slug",
+        "name": "estate_2_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "everstead-estate-ii",
+        "instructions": "Leave empty to use everstead-estate-ii. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_2_summary",
+        "name": "estate_2_summary",
+        "label": "Estate 2 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_2_image",
+        "name": "estate_2_image",
+        "label": "Estate 2 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_2_status",
+        "name": "estate_2_status",
+        "label": "Estate 2 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_availability",
+        "label": "Estate 2 — Portfolio availability",
+        "name": "estate_2_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_2_type",
+        "name": "estate_2_type",
+        "label": "Estate 2 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_area",
+        "name": "estate_2_area",
+        "label": "Estate 2 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_tenure",
+        "name": "estate_2_tenure",
+        "label": "Estate 2 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_location",
+        "name": "estate_2_location",
+        "label": "Estate 2 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_button_label",
+        "name": "estate_2_button_label",
+        "label": "Estate 2 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_button_url",
+        "name": "estate_2_button_url",
+        "label": "Estate 2 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_3",
+        "label": "Estate 3",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_3_title",
+        "name": "estate_3_title",
+        "label": "Estate 3 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_slug",
+        "name": "estate_3_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "palm-court",
+        "instructions": "Leave empty to use palm-court. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_3_summary",
+        "name": "estate_3_summary",
+        "label": "Estate 3 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_3_image",
+        "name": "estate_3_image",
+        "label": "Estate 3 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_3_status",
+        "name": "estate_3_status",
+        "label": "Estate 3 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_availability",
+        "label": "Estate 3 — Portfolio availability",
+        "name": "estate_3_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_3_type",
+        "name": "estate_3_type",
+        "label": "Estate 3 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_area",
+        "name": "estate_3_area",
+        "label": "Estate 3 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_tenure",
+        "name": "estate_3_tenure",
+        "label": "Estate 3 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_location",
+        "name": "estate_3_location",
+        "label": "Estate 3 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_button_label",
+        "name": "estate_3_button_label",
+        "label": "Estate 3 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_button_url",
+        "name": "estate_3_button_url",
+        "label": "Estate 3 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_4",
+        "label": "Estate 4",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_4_title",
+        "name": "estate_4_title",
+        "label": "Estate 4 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_slug",
+        "name": "estate_4_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "arbour-walk",
+        "instructions": "Leave empty to use arbour-walk. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_4_summary",
+        "name": "estate_4_summary",
+        "label": "Estate 4 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_4_image",
+        "name": "estate_4_image",
+        "label": "Estate 4 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_4_status",
+        "name": "estate_4_status",
+        "label": "Estate 4 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_availability",
+        "label": "Estate 4 — Portfolio availability",
+        "name": "estate_4_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_4_type",
+        "name": "estate_4_type",
+        "label": "Estate 4 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_area",
+        "name": "estate_4_area",
+        "label": "Estate 4 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_tenure",
+        "name": "estate_4_tenure",
+        "label": "Estate 4 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_location",
+        "name": "estate_4_location",
+        "label": "Estate 4 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_button_label",
+        "name": "estate_4_button_label",
+        "label": "Estate 4 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_button_url",
+        "name": "estate_4_button_url",
+        "label": "Estate 4 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_5",
+        "label": "Estate 5",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_5_title",
+        "name": "estate_5_title",
+        "label": "Estate 5 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_slug",
+        "name": "estate_5_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "the-grove",
+        "instructions": "Leave empty to use the-grove. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_5_summary",
+        "name": "estate_5_summary",
+        "label": "Estate 5 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_5_image",
+        "name": "estate_5_image",
+        "label": "Estate 5 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_5_status",
+        "name": "estate_5_status",
+        "label": "Estate 5 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_availability",
+        "label": "Estate 5 — Portfolio availability",
+        "name": "estate_5_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_5_type",
+        "name": "estate_5_type",
+        "label": "Estate 5 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_area",
+        "name": "estate_5_area",
+        "label": "Estate 5 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_tenure",
+        "name": "estate_5_tenure",
+        "label": "Estate 5 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_location",
+        "name": "estate_5_location",
+        "label": "Estate 5 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_button_label",
+        "name": "estate_5_button_label",
+        "label": "Estate 5 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_button_url",
+        "name": "estate_5_button_url",
+        "label": "Estate 5 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_process",
+        "label": "Acquisition",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_portfolio_process_title",
+        "label": "Acquisition process — Heading",
+        "name": "portfolio_process_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_process_summary",
+        "label": "Acquisition process — Summary",
+        "name": "portfolio_process_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_process_button_label",
+        "label": "Acquisition process — Button label",
+        "name": "portfolio_process_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_process_button_url",
+        "label": "Acquisition process — Button destination",
+        "name": "portfolio_process_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "For homepage sections use /#visit or /#inspections. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_portfolio_step_1_title",
+        "label": "Step 1 — Title",
+        "name": "portfolio_step_1_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_1_summary",
+        "label": "Step 1 — Description",
+        "name": "portfolio_step_1_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_step_2_title",
+        "label": "Step 2 — Title",
+        "name": "portfolio_step_2_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_2_summary",
+        "label": "Step 2 — Description",
+        "name": "portfolio_step_2_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_step_3_title",
+        "label": "Step 3 — Title",
+        "name": "portfolio_step_3_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_3_summary",
+        "label": "Step 3 — Description",
+        "name": "portfolio_step_3_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_step_4_title",
+        "label": "Step 4 — Title",
+        "name": "portfolio_step_4_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_4_summary",
+        "label": "Step 4 — Description",
+        "name": "portfolio_step_4_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_tab_enquiry",
+        "label": "Enquiry",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_title",
+        "label": "Enquiry panel — Heading",
+        "name": "portfolio_enquiry_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_summary",
+        "label": "Enquiry panel — Summary",
+        "name": "portfolio_enquiry_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_button_label",
+        "label": "Enquiry panel — Button label",
+        "name": "portfolio_enquiry_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_button_url",
+        "label": "Enquiry panel — Button destination",
+        "name": "portfolio_enquiry_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "For homepage sections use /#visit or /#inspections. Set the label and destination together."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1,
+    "description": "Choose the published Estates page in Settings → Location Rules. This group supplies its portfolio and the estate cards used across the site."
+  }
+]

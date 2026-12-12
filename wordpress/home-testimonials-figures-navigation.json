@@ -1,0 +1,646 @@
+[
+  {
+    "key": "group_vestage_home_reviews",
+    "title": "Home — Testimonials",
+    "fields": [
+      {
+        "key": "field_vestage_reviews_eyebrow",
+        "label": "Section label",
+        "name": "reviews_eyebrow",
+        "type": "text",
+        "required": 0,
+        "instructions": "Shown with real testimonials. Preview examples are always identified."
+      },
+      {
+        "key": "field_vestage_reviews_headline",
+        "label": "Heading",
+        "name": "reviews_headline",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_reviews_accent",
+        "label": "Heading — accent line",
+        "name": "reviews_accent",
+        "type": "text",
+        "required": 0,
+        "instructions": "Optional second line displayed in green."
+      },
+      {
+        "key": "field_vestage_reviews_summary",
+        "label": "Introduction",
+        "name": "reviews_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_1_name",
+        "label": "Testimonial 1 — Display name",
+        "name": "review_1_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_1_role",
+        "label": "Testimonial 1 — Role or description",
+        "name": "review_1_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_1_quote",
+        "label": "Testimonial 1 — Quote",
+        "name": "review_1_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_1_rating",
+        "label": "Testimonial 1 — Rating",
+        "name": "review_1_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "key": "field_vestage_review_2_name",
+        "label": "Testimonial 2 — Display name",
+        "name": "review_2_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_2_role",
+        "label": "Testimonial 2 — Role or description",
+        "name": "review_2_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_2_quote",
+        "label": "Testimonial 2 — Quote",
+        "name": "review_2_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_2_rating",
+        "label": "Testimonial 2 — Rating",
+        "name": "review_2_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "key": "field_vestage_review_3_name",
+        "label": "Testimonial 3 — Display name",
+        "name": "review_3_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_3_role",
+        "label": "Testimonial 3 — Role or description",
+        "name": "review_3_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_3_quote",
+        "label": "Testimonial 3 — Quote",
+        "name": "review_3_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_3_rating",
+        "label": "Testimonial 3 — Rating",
+        "name": "review_3_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "key": "field_vestage_review_4_name",
+        "label": "Testimonial 4 — Display name",
+        "name": "review_4_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_4_role",
+        "label": "Testimonial 4 — Role or description",
+        "name": "review_4_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_4_quote",
+        "label": "Testimonial 4 — Quote",
+        "name": "review_4_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_4_rating",
+        "label": "Testimonial 4 — Rating",
+        "name": "review_4_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "key": "field_vestage_review_5_name",
+        "label": "Testimonial 5 — Display name",
+        "name": "review_5_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_5_role",
+        "label": "Testimonial 5 — Role or description",
+        "name": "review_5_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_5_quote",
+        "label": "Testimonial 5 — Quote",
+        "name": "review_5_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_5_rating",
+        "label": "Testimonial 5 — Rating",
+        "name": "review_5_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "key": "field_vestage_review_6_name",
+        "label": "Testimonial 6 — Display name",
+        "name": "review_6_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_6_role",
+        "label": "Testimonial 6 — Role or description",
+        "name": "review_6_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_6_quote",
+        "label": "Testimonial 6 — Quote",
+        "name": "review_6_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_6_rating",
+        "label": "Testimonial 6 — Rating",
+        "name": "review_6_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "key": "field_vestage_review_7_name",
+        "label": "Testimonial 7 — Display name",
+        "name": "review_7_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_7_role",
+        "label": "Testimonial 7 — Role or description",
+        "name": "review_7_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_7_quote",
+        "label": "Testimonial 7 — Quote",
+        "name": "review_7_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_7_rating",
+        "label": "Testimonial 7 — Rating",
+        "name": "review_7_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      {
+        "key": "field_vestage_review_8_name",
+        "label": "Testimonial 8 — Display name",
+        "name": "review_8_name",
+        "type": "text",
+        "required": 0,
+        "instructions": "A name and a quote are needed to show this testimonial."
+      },
+      {
+        "key": "field_vestage_review_8_role",
+        "label": "Testimonial 8 — Role or description",
+        "name": "review_8_role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_review_8_quote",
+        "label": "Testimonial 8 — Quote",
+        "name": "review_8_quote",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_review_8_rating",
+        "label": "Testimonial 8 — Rating",
+        "name": "review_8_rating",
+        "type": "number",
+        "required": 0,
+        "instructions": "Optional. Leave blank to omit the stars.",
+        "min": 1,
+        "max": 5,
+        "step": 1
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "menu_order": 10,
+    "active": true,
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_vestage_home_figures",
+    "title": "Home — Figures",
+    "fields": [
+      {
+        "key": "field_vestage_figure_1_value",
+        "label": "Figure 1 — Value",
+        "name": "figure_1_value",
+        "type": "text",
+        "required": 0,
+        "instructions": "A short value such as 4. The default counts the items displayed on this homepage."
+      },
+      {
+        "key": "field_vestage_figure_1_label",
+        "label": "Figure 1 — Label",
+        "name": "figure_1_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_figure_1_summary",
+        "label": "Figure 1 — Description",
+        "name": "figure_1_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_figure_2_value",
+        "label": "Figure 2 — Value",
+        "name": "figure_2_value",
+        "type": "text",
+        "required": 0,
+        "instructions": "A short value such as 4. The default counts the items displayed on this homepage."
+      },
+      {
+        "key": "field_vestage_figure_2_label",
+        "label": "Figure 2 — Label",
+        "name": "figure_2_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_figure_2_summary",
+        "label": "Figure 2 — Description",
+        "name": "figure_2_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_figure_3_value",
+        "label": "Figure 3 — Value",
+        "name": "figure_3_value",
+        "type": "text",
+        "required": 0,
+        "instructions": "A short value such as 4. The default counts the items displayed on this homepage."
+      },
+      {
+        "key": "field_vestage_figure_3_label",
+        "label": "Figure 3 — Label",
+        "name": "figure_3_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_figure_3_summary",
+        "label": "Figure 3 — Description",
+        "name": "figure_3_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "menu_order": 11,
+    "active": true,
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_vestage_home_navigation_footer",
+    "title": "Home — Navigation and footer",
+    "fields": [
+      {
+        "key": "field_vestage_nav_estates_label",
+        "label": "Header — Estate dropdown label",
+        "name": "nav_estates_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_nav_estate_1_url",
+        "label": "Estate 1 — Menu destination",
+        "name": "nav_estate_1_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Used in the header and footer. Leave blank to jump to estate card 1."
+      },
+      {
+        "key": "field_vestage_nav_estate_2_url",
+        "label": "Estate 2 — Menu destination",
+        "name": "nav_estate_2_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Used in the header and footer. Leave blank to jump to estate card 2."
+      },
+      {
+        "key": "field_vestage_nav_estate_3_url",
+        "label": "Estate 3 — Menu destination",
+        "name": "nav_estate_3_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Used in the header and footer. Leave blank to jump to estate card 3."
+      },
+      {
+        "key": "field_vestage_nav_estate_4_url",
+        "label": "Estate 4 — Menu destination",
+        "name": "nav_estate_4_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Used in the header and footer. Leave blank to jump to estate card 4."
+      },
+      {
+        "key": "field_vestage_nav_estate_5_url",
+        "label": "Estate 5 — Menu destination",
+        "name": "nav_estate_5_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Used in the header and footer. Leave blank to jump to estate card 4."
+      },
+      {
+        "key": "field_vestage_nav_services_label",
+        "label": "Header — Services link label",
+        "name": "nav_services_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_nav_services_url",
+        "label": "Header — Services destination",
+        "name": "nav_services_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_nav_team_label",
+        "label": "Header — Team link label",
+        "name": "nav_team_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_nav_team_url",
+        "label": "Header — Team destination",
+        "name": "nav_team_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_nav_blog_label",
+        "label": "Header — Blog link label",
+        "name": "nav_blog_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_nav_blog_url",
+        "label": "Header — Blog destination",
+        "name": "nav_blog_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_footer_summary",
+        "label": "Footer — Company description",
+        "name": "footer_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_footer_estates_label",
+        "label": "Footer — Estates column heading",
+        "name": "footer_estates_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_company_label",
+        "label": "Footer — Company column heading",
+        "name": "footer_company_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_quick_label",
+        "label": "Footer — Quick column heading",
+        "name": "footer_quick_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_quick_1_label",
+        "label": "Footer — Quick link 1 label",
+        "name": "footer_quick_1_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_quick_1_url",
+        "label": "Footer — Quick link 1 destination",
+        "name": "footer_quick_1_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_footer_quick_2_label",
+        "label": "Footer — Quick link 2 label",
+        "name": "footer_quick_2_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_quick_2_url",
+        "label": "Footer — Quick link 2 destination",
+        "name": "footer_quick_2_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_footer_quick_3_label",
+        "label": "Footer — Quick link 3 label",
+        "name": "footer_quick_3_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_quick_3_url",
+        "label": "Footer — Quick link 3 destination",
+        "name": "footer_quick_3_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_footer_quick_4_label",
+        "label": "Footer — Quick link 4 label",
+        "name": "footer_quick_4_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_footer_quick_4_url",
+        "label": "Footer — Quick link 4 destination",
+        "name": "footer_quick_4_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter a section anchor such as #estates, a site path, or a full HTTPS address. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_footer_facebook_url",
+        "label": "Footer — Facebook profile",
+        "name": "footer_facebook_url",
+        "type": "url",
+        "required": 0,
+        "instructions": "Enter the public HTTPS profile address. Leave empty to hide the icon."
+      },
+      {
+        "key": "field_vestage_footer_instagram_url",
+        "label": "Footer — Instagram profile",
+        "name": "footer_instagram_url",
+        "type": "url",
+        "required": 0,
+        "instructions": "Enter the public HTTPS profile address. Leave empty to hide the icon."
+      },
+      {
+        "key": "field_vestage_footer_linkedin_url",
+        "label": "Footer — LinkedIn profile",
+        "name": "footer_linkedin_url",
+        "type": "url",
+        "required": 0,
+        "instructions": "Enter the public HTTPS profile address. Leave empty to hide the icon."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "menu_order": 12,
+    "active": true,
+    "show_in_rest": 1
+  }
+]

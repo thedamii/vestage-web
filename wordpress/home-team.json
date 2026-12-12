@@ -1,0 +1,202 @@
+[
+  {
+    "key": "group_vestage_home_team",
+    "title": "Home — Team",
+    "fields": [
+      {
+        "key": "field_vestage_team_headline",
+        "name": "team_headline",
+        "label": "Heading",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_summary",
+        "name": "team_summary",
+        "label": "Introduction",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_team_button_label",
+        "name": "team_button_label",
+        "label": "Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_button_url",
+        "name": "team_button_url",
+        "label": "Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_team_member_1_name",
+        "name": "team_member_1_name",
+        "label": "Team member 1 — Name",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_1_role",
+        "name": "team_member_1_role",
+        "label": "Team member 1 — Role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_1_image",
+        "name": "team_member_1_image",
+        "label": "Team member 1 — Portrait",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_team_member_1_email",
+        "name": "team_member_1_email",
+        "label": "Team member 1 — Public email",
+        "type": "email",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_1_phone",
+        "name": "team_member_1_phone",
+        "label": "Team member 1 — Public phone",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_2_name",
+        "name": "team_member_2_name",
+        "label": "Team member 2 — Name",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_2_role",
+        "name": "team_member_2_role",
+        "label": "Team member 2 — Role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_2_image",
+        "name": "team_member_2_image",
+        "label": "Team member 2 — Portrait",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_team_member_2_email",
+        "name": "team_member_2_email",
+        "label": "Team member 2 — Public email",
+        "type": "email",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_2_phone",
+        "name": "team_member_2_phone",
+        "label": "Team member 2 — Public phone",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_3_name",
+        "name": "team_member_3_name",
+        "label": "Team member 3 — Name",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_3_role",
+        "name": "team_member_3_role",
+        "label": "Team member 3 — Role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_3_image",
+        "name": "team_member_3_image",
+        "label": "Team member 3 — Portrait",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_team_member_3_email",
+        "name": "team_member_3_email",
+        "label": "Team member 3 — Public email",
+        "type": "email",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_3_phone",
+        "name": "team_member_3_phone",
+        "label": "Team member 3 — Public phone",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_4_name",
+        "name": "team_member_4_name",
+        "label": "Team member 4 — Name",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_4_role",
+        "name": "team_member_4_role",
+        "label": "Team member 4 — Role",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_4_image",
+        "name": "team_member_4_image",
+        "label": "Team member 4 — Portrait",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_team_member_4_email",
+        "name": "team_member_4_email",
+        "label": "Team member 4 — Public email",
+        "type": "email",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_team_member_4_phone",
+        "name": "team_member_4_phone",
+        "label": "Team member 4 — Public phone",
+        "type": "text",
+        "required": 0
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

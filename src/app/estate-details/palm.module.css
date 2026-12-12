@@ -1,0 +1,25 @@
+.palm { background:#f4f1e8;color:#233c30;padding:5rem 0 3rem; }
+.mast { width:min(92%,61rem); margin:auto; padding:2rem 0 1.8rem; text-align:center; border-bottom:1px solid #bcbfb0; }
+.mast a { display:inline-flex;align-items:center;min-height:2.75rem;color:#485c4c;font-size:.78rem; }
+.mast h1,.palm .column h2 { font-weight:400;letter-spacing:-.055em; }
+.mast h1 { font-size:clamp(3.8rem,9vw,7.8rem);line-height:1;margin:.35rem 0 .8rem; }
+.mast p { text-transform:uppercase;letter-spacing:.13em;font-size:.7rem; }
+.hero { width:min(94%,61rem);height:clamp(16rem,42vw,29rem);margin:1rem auto 0;position:relative;overflow:hidden;border-radius:2px; }
+.column { width:min(88%,45rem); margin:auto; }
+.column section { padding:clamp(2.3rem,5vw,4rem) 0;border-bottom:1px solid #c5c9ba; }
+.palm .column h2 { max-width:none;font-size:clamp(1.9rem,4.2vw,3.15rem);line-height:1.08;margin:0 0 1rem; }
+.column section > p { font-size:1.0625rem;line-height:1.75;max-width:60ch;margin:.6rem 0;color:#435748; }
+.column ul { display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.25rem 0 0;padding-left:1rem;list-style:disc;font-size:.8rem; }
+.palm .plates > div { display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem; }
+.plates button > span:first-child { aspect-ratio:1.95;border-radius:2px; }
+.plates button > span:nth-child(2) { display:block;font-weight:400;font-size:.82rem;line-height:1.45;margin:.6rem 0 0; }
+.column dl div { display:flex;justify-content:space-between;gap:1rem;padding:.75rem 0;border-bottom:1px solid #d8dbcf;font-size:.88rem; }
+.column dd { text-align:right; }
+.cta { display:inline-flex;background:#254635;color:white;border-radius:2rem;padding:.85rem 1.3rem;margin-top:1.2rem;font-size:.83rem; }
+@media(max-width:600px){.plates button > span:first-child {aspect-ratio:1.35}.mast{padding-top:1rem}}
+@media(prefers-reduced-motion:no-preference){
+ .mast h1 {animation:titleIn .65s ease-out both}
+ .hero img {animation:focusIn 1.2s ease-out both}
+ @keyframes titleIn {from{opacity:0;transform:translateY(.4rem)}to{opacity:1;transform:none}}
+ @keyframes focusIn {from{transform:scale(1.045)}to{transform:scale(1)}}
+}

@@ -1,0 +1,47 @@
+{
+  "map": "https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1351.5763560723465!2d7.552711258862295!3d9.041637976135826!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sBehind%20NAF%20valley%2C%20Asokoro%20Extension%2C%20Abuja.!5e1!3m2!1sen!2sng!4v1773099852096!5m2!1sen!2sng",
+  "features": [
+    "Good road network",
+    "Paved Roads",
+    "Electricity infrastructure",
+    "Perimeter fencing",
+    "Drainage system",
+    "Central Sewage",
+    "24/7 Security",
+    "Street lighting",
+    "Gated community",
+    "Recreational Areas",
+    "Green Spaces",
+    "CCTV Surveillance",
+    "Water Supply",
+    "Smart Estate"
+  ],
+  "prototypes": [
+    {
+      "url": "/estates/amber-media/prototype1.webp",
+      "alt": "4 Bedroom Fully Detached Duplex With Bq 500Sqm 3D 1"
+    },
+    {
+      "url": "/estates/amber-media/prototype2.webp",
+      "alt": "4 Bedroom Fully Detached Duplex With Bq 500Sqm 3D 2"
+    },
+    {
+      "url": "/estates/amber-media/prototype3.webp",
+      "alt": "4 Bedroom Fully Detached Duplex 400Sqm 3D"
+    },
+    {
+      "url": "/estates/amber-media/prototype4.webp",
+      "alt": "3 Bedroom Terrace Duplex  250Sqm 3D"
+    }
+  ],
+  "banners": [
+    {
+      "url": "/estates/amber-media/banner1.webp",
+      "alt": "Amber Hills promotional banner 1"
+    },
+    {
+      "url": "/estates/amber-media/banner2.webp",
+      "alt": "Amber Hills promotional banner 2"
+    }
+  ]
+}

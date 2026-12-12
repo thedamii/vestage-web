@@ -1,0 +1,90 @@
+[
+  {
+    "key": "group_vestage_home_brand_logos",
+    "title": "Home — Brand logos",
+    "fields": [
+      {
+        "key": "field_vestage_brand_logo",
+        "label": "Green logo for light surfaces",
+        "name": "brand_logo",
+        "type": "image",
+        "required": 0,
+        "instructions": "Used on the scrolled homepage header and the footer. Leave empty to use the supplied green Vestage logo.",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_brand_logo_on_dark",
+        "label": "White logo for dark surfaces",
+        "name": "brand_logo_on_dark",
+        "type": "image",
+        "required": 0,
+        "instructions": "Used on the transparent header and the campaign. Leave empty to use the supplied white Vestage logo.",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_vestage_home_journal_links",
+    "title": "Home — Journal labels and archive link",
+    "fields": [
+      {
+        "key": "field_vestage_journal_eyebrow",
+        "label": "Journal section label",
+        "name": "journal_eyebrow",
+        "type": "text",
+        "required": 0,
+        "instructions": "Defaults to Journal & insights."
+      },
+      {
+        "key": "field_vestage_journal_archive_label",
+        "label": "Archive button label",
+        "name": "journal_archive_label",
+        "type": "text",
+        "required": 0,
+        "instructions": "Defaults to Explore all insights."
+      },
+      {
+        "key": "field_vestage_journal_archive_url",
+        "label": "Archive button destination",
+        "name": "journal_archive_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Defaults to the CMS homepage, currently the WordPress posts index. Enter the public posts page URL if you move the archive."
+      },
+      {
+        "key": "field_vestage_journal_read_label",
+        "label": "Article link label",
+        "name": "journal_read_label",
+        "type": "text",
+        "required": 0,
+        "instructions": "Defaults to Read article."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

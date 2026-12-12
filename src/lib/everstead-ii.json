@@ -1,0 +1,102 @@
+{
+  "location": "Plot No. 279, Cadastral Zone F03, Usuma District, Behind Harmony Hills, Katampe Extension, Abuja.",
+  "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d287305.66690650757!2d7.266703095407102!3d9.046243592609224!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104de102b935aabf%3A0xa27d8583d0fee77d!2sKatampe%20Extension%20Hill!5e1!3m2!1sen!2sng!4v1773143188513!5m2!1sen!2sng",
+  "tour": "https://www.youtube.com/shorts/mXzbZC-YDaY",
+  "area": "10.4 hectares",
+  "tenure": "FCDA C of O",
+  "features": [
+    "Good road network",
+    "Paved Roads",
+    "Electricity infrastructure",
+    "Perimeter fencing",
+    "Drainage system",
+    "Central Sewage",
+    "24/7 Security",
+    "Street lighting",
+    "Gated community",
+    "Recreational Areas",
+    "Green Spaces",
+    "Panoramic Views",
+    "CCTV Surveillance",
+    "Water Supply",
+    "Commercial Area",
+    "Prime Connectivity"
+  ],
+  "sizes": [
+    "180 m² | ₦25,200,000",
+    "350 m² | ₦49,000,000",
+    "400 m² | ₦56,000,000",
+    "500 m² | ₦70,000,000",
+    "750 m² | ₦105,000,000"
+  ],
+  "gallery": [
+    {
+      "url": "/estates/everstead-media/gallery1.webp",
+      "alt": "Everstead II estate photograph 1"
+    },
+    {
+      "url": "/estates/everstead-media/gallery2.webp",
+      "alt": "Everstead II estate photograph 2"
+    },
+    {
+      "url": "/estates/everstead-media/gallery3.webp",
+      "alt": "Everstead II estate photograph 3"
+    }
+  ],
+  "banners": [
+    {
+      "url": "/estates/everstead-media/banners1.webp",
+      "alt": "Everstead II promotional banner 1"
+    },
+    {
+      "url": "/estates/everstead-media/banners2.webp",
+      "alt": "Everstead II promotional banner 2"
+    }
+  ],
+  "plan": {
+    "url": "/estates/everstead-media/layout.webp",
+    "alt": "Everstead Estate II layout plan"
+  },
+  "prototypes": [
+    {
+      "url": "/estates/everstead-media/prototype1.webp",
+      "alt": "3 Bedroom Block Of Flats 750Sqm 3D 1"
+    },
+    {
+      "url": "/estates/everstead-media/prototype2.webp",
+      "alt": "3 Bedroom Block Of Flats 750Sqm 3D 2"
+    },
+    {
+      "url": "/estates/everstead-media/prototype3.webp",
+      "alt": "6 Bedroom Fully Detached Duplex With Attached Bq 500Sqm 3D 1"
+    },
+    {
+      "url": "/estates/everstead-media/prototype4.webp",
+      "alt": "6 Bedroom Fully Detached Duplex With Attached Bq 500Sqm 3D 2"
+    },
+    {
+      "url": "/estates/everstead-media/prototype5.webp",
+      "alt": "5 Bedroom Fully Detached Duplex With Attached Bq 400Sqm 3D 1"
+    },
+    {
+      "url": "/estates/everstead-media/prototype6.webp",
+      "alt": "5 Bedroom Fully Detached Duplex With Attached Bq 400Sqm 3D 2"
+    },
+    {
+      "url": "/estates/everstead-media/prototype7.webp",
+      "alt": "4 Bedroom Fully Detached Duplex With Attached Bq 350Sqm 3D 1"
+    },
+    {
+      "url": "/estates/everstead-media/prototype8.webp",
+      "alt": "4 Bedroom Fully Detached Duplex With Attached Bq 350Sqm 3D 2"
+    },
+    {
+      "url": "/estates/everstead-media/prototype9.webp",
+      "alt": "3 Bedroom Terrace Block With Attached Bq 180Sqm 3D 1"
+    },
+    {
+      "url": "/estates/everstead-media/prototype10.webp",
+      "alt": "3 Bedroom Terrace Block With Attached Bq 180Sqm 3D 2"
+    }
+  ]
+}

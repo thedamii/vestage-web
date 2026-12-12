@@ -1,0 +1,396 @@
+[
+  {
+    "key": "group_vestage_estate_details",
+    "title": "Estate — Listing details",
+    "fields": [
+      {
+        "key": "field_vestage_detail_tab_details",
+        "name": "",
+        "label": "Estate details",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_hero_image",
+        "name": "detail_hero_image",
+        "label": "Hero image",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_note",
+        "name": "detail_note",
+        "label": "Developer’s note",
+        "type": "textarea",
+        "rows": 3
+      },
+      {
+        "key": "field_vestage_detail_features",
+        "name": "detail_features",
+        "label": "Estate features",
+        "type": "textarea",
+        "rows": 5,
+        "instructions": "One feature per line."
+      },
+      {
+        "key": "field_vestage_detail_sizes",
+        "name": "detail_sizes",
+        "label": "Plot sizes and options",
+        "type": "textarea",
+        "rows": 4,
+        "instructions": "One row per line. Use a vertical bar between the size and its price or description. Example: 350 m² | Four-bedroom duplex."
+      },
+      {
+        "key": "field_vestage_detail_price",
+        "name": "detail_price",
+        "label": "Starting price",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_price_note",
+        "name": "detail_price_note",
+        "label": "Price qualifier",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_payment",
+        "name": "detail_payment",
+        "label": "Payment terms label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_phone",
+        "name": "detail_phone",
+        "label": "Agent telephone",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_button_label",
+        "name": "detail_button_label",
+        "label": "Enquiry button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_button_url",
+        "name": "detail_button_url",
+        "label": "Enquiry button destination",
+        "type": "text",
+        "instructions": "Enter an HTTPS URL, site path or homepage section link."
+      },
+      {
+        "key": "field_vestage_detail_tab_media",
+        "name": "",
+        "label": "Plans, tour and map",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_plan_image",
+        "name": "detail_plan_image",
+        "label": "Estate layout plan",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tour_url",
+        "name": "detail_tour_url",
+        "label": "Video tour URL",
+        "type": "url"
+      },
+      {
+        "key": "field_vestage_detail_coordinates",
+        "name": "detail_coordinates",
+        "label": "Latitude, longitude",
+        "type": "text",
+        "instructions": "Enter the verified decimal latitude and longitude separated by a comma."
+      },
+      {
+        "key": "field_vestage_detail_tab_gallery",
+        "name": "",
+        "label": "Photo gallery",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_gallery_1",
+        "name": "detail_gallery_1",
+        "label": "Gallery photograph 1",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_2",
+        "name": "detail_gallery_2",
+        "label": "Gallery photograph 2",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_3",
+        "name": "detail_gallery_3",
+        "label": "Gallery photograph 3",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_4",
+        "name": "detail_gallery_4",
+        "label": "Gallery photograph 4",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_5",
+        "name": "detail_gallery_5",
+        "label": "Gallery photograph 5",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_6",
+        "name": "detail_gallery_6",
+        "label": "Gallery photograph 6",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_7",
+        "name": "detail_gallery_7",
+        "label": "Gallery photograph 7",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_8",
+        "name": "detail_gallery_8",
+        "label": "Gallery photograph 8",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_9",
+        "name": "detail_gallery_9",
+        "label": "Gallery photograph 9",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_10",
+        "name": "detail_gallery_10",
+        "label": "Gallery photograph 10",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_11",
+        "name": "detail_gallery_11",
+        "label": "Gallery photograph 11",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_12",
+        "name": "detail_gallery_12",
+        "label": "Gallery photograph 12",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tab_prototypes",
+        "name": "",
+        "label": "Prototypes",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_prototype_1",
+        "name": "detail_prototype_1",
+        "label": "Prototype illustration 1",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_2",
+        "name": "detail_prototype_2",
+        "label": "Prototype illustration 2",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_3",
+        "name": "detail_prototype_3",
+        "label": "Prototype illustration 3",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_4",
+        "name": "detail_prototype_4",
+        "label": "Prototype illustration 4",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_5",
+        "name": "detail_prototype_5",
+        "label": "Prototype illustration 5",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_6",
+        "name": "detail_prototype_6",
+        "label": "Prototype illustration 6",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tab_banners",
+        "name": "",
+        "label": "Banners",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_banner_1",
+        "name": "detail_banner_1",
+        "label": "Promotional banner 1",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_banner_2",
+        "name": "detail_banner_2",
+        "label": "Promotional banner 2",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_banner_3",
+        "name": "detail_banner_3",
+        "label": "Promotional banner 3",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tab_headings",
+        "name": "",
+        "label": "Section headings",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_about_heading",
+        "name": "detail_about_heading",
+        "label": "About heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_features_heading",
+        "name": "detail_features_heading",
+        "label": "Features heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_sizes_heading",
+        "name": "detail_sizes_heading",
+        "label": "Plot sizes heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_plan_heading",
+        "name": "detail_plan_heading",
+        "label": "Estate plans heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_tour_heading",
+        "name": "detail_tour_heading",
+        "label": "Video tour heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_gallery_heading",
+        "name": "detail_gallery_heading",
+        "label": "Gallery heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_prototypes_heading",
+        "name": "detail_prototypes_heading",
+        "label": "Prototypes heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_banners_heading",
+        "name": "detail_banners_heading",
+        "label": "Social media banners heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_map_heading",
+        "name": "detail_map_heading",
+        "label": "Map heading",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1,
+    "description": "Select the Estates page as the Page Parent in Location Rules. The same fields appear on each child listing."
+  }
+]

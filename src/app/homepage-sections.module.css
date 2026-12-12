@@ -1,0 +1,209 @@
+.inner {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 6.5vw, 6.5rem) var(--gutter);
+}
+.services {
+  color: var(--brand-white);
+  background: var(--green);
+}
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1rem;
+  border: 1px solid #ffffff42;
+  border-radius: 2rem;
+  padding: 0.28rem 0.7rem;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.lead, .cardBody p, .profile p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+.lead { max-width: 59ch; }
+.services .lead, .serviceCard p { color: var(--on-green); }
+.serviceGrid, .teamGrid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2.25rem, 4.2vw, 4.25rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.serviceCard, .estateCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ffffff28;
+  border-radius: 0.9rem;
+  background: var(--green-raised);
+}
+.photo, .portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--line);
+}
+.photo img, .portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.photo figcaption, .portrait figcaption {
+  position: absolute;
+  bottom: 0.55rem;
+  right: 0.55rem;
+  color: white;
+  background: #18271fee;
+  border-radius: 0.2rem;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.65rem;
+}
+.cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.15rem, 2vw, 1.85rem);
+}
+.cardBody h3, .profile h3 {
+  font-weight: 550;
+  font-size: 1.125rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.45rem;
+}
+.cardBody p, .profile p { font-size: 0.9375rem; }
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.link:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.cardBody .link { margin-top: auto; padding-top: 1rem; }
+.services .link:focus-visible { outline-color: white; }
+.estates { background: var(--paper); }
+.headingRow, .controls {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.controls { align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.controls .link { margin-right: 0.6rem; }
+.controls button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  color: var(--green);
+  background: white;
+}
+.controls button:disabled { opacity: 0.42; cursor: default; }
+.controls button:enabled:hover { background: var(--tint); }
+.estateRail {
+  --gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.estateRail::-webkit-scrollbar { display: none; }
+.estateRail[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.estateCard {
+  scroll-snap-align: start;
+  scroll-margin-block-start: 6rem;
+  border-color: var(--line);
+  background: white;
+}
+.estateCover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--green-raised), var(--green));
+  color: var(--brand-white);
+}
+.estateCard[data-estate="2"] .estateCover { background: var(--accent); color: var(--green); }
+.estateCard[data-estate="3"] .estateCover { background: var(--brand-black); }
+.estateCard[data-estate="4"] .estateCover { background: var(--green-raised); }
+.estateCover > span {
+  padding: 2.75rem 1rem 1.75rem;
+  font-family: Georgia, serif;
+  font-size: clamp(1.55rem, 3vw, 2.65rem);
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.estateCover em { position: absolute; bottom: .65rem; right: .65rem; padding: .2rem .5rem; border-radius: .25rem; background: #0b2e26e6; color: white; font-size: .68rem; font-style: normal; }
+.estateCover small {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.23rem 0.55rem;
+  border-radius: 0.3rem;
+  background: var(--cream-tint);
+  color: var(--green);
+  font-size: 0.7rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  width: 100%;
+  gap: 0.7rem;
+  margin-block: 1rem;
+  font-size: 0.78rem;
+}
+.facts dt { color: var(--muted); font-size: 0.7rem; }
+.facts dd { margin: 0; }
+.estateCard .link { border-top: 1px solid var(--line); width: 100%; justify-content: space-between; }
+.team { background: #fff; }
+.teamGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.portrait { aspect-ratio: 4 / 5; border-radius: 0.75rem; }
+.portrait img { filter: grayscale(1); object-position: center 32%; }
+.profile h3 { margin: 1.1rem 0 0.2rem; font-size: 1rem; }
+.contact { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--green);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 900px) {
+  .teamGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .estateRail { grid-auto-columns: 46%; }
+}
+@media (max-width: 700px) {
+  .serviceGrid { grid-template-columns: 1fr; }
+  .headingRow { align-items: start; flex-direction: column; gap: 0.55rem; }
+  .estateRail { grid-auto-columns: 88%; }
+  .profile h3 { margin-top: 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .estateRail { scroll-behavior: auto; }
+}
+
+.profile:is(:hover,:focus-within) .portrait img { filter:none; }
+@media(prefers-reduced-motion:no-preference) { .portrait img { transition:filter .7s ease; } }
+@media(hover:none) { .portrait img { filter:none; } }

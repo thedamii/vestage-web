@@ -1,0 +1,99 @@
+[
+  {
+    "key": "group_vestage_home_about_estate_menu",
+    "title": "Home — About options and estate menu",
+    "fields": [
+      {
+        "key": "field_vestage_about_display",
+        "name": "about_display",
+        "label": "About section display",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "both": "Both designs, original first",
+          "original": "Who we are only",
+          "feature": "Animated About only"
+        },
+        "default_value": "both",
+        "return_format": "value",
+        "instructions": "Choose both to compare the two designs on the homepage."
+      },
+      {
+        "key": "field_vestage_about_feature_eyebrow",
+        "name": "about_feature_eyebrow",
+        "label": "Section label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_about_feature_title",
+        "name": "about_feature_title",
+        "label": "Heading",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_about_feature_accent",
+        "name": "about_feature_accent",
+        "label": "Heading — italic line",
+        "type": "text",
+        "required": 0,
+        "instructions": "Optional second line, shown in cream."
+      },
+      {
+        "key": "field_vestage_about_feature_summary",
+        "name": "about_feature_summary",
+        "label": "About copy",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_about_feature_image",
+        "name": "about_feature_image",
+        "label": "Courtyard photograph",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all",
+        "instructions": "Use a central subject for the arched crop. Set the alt text in the Media Library."
+      },
+      {
+        "key": "field_vestage_about_feature_button_label",
+        "name": "about_feature_button_label",
+        "label": "About link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_about_feature_button_url",
+        "name": "about_feature_button_url",
+        "label": "About link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Use an anchor such as #team, a site path, or an HTTPS URL. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_nav_estates_note",
+        "name": "nav_estates_note",
+        "label": "Browse estates — footer note",
+        "type": "text",
+        "required": 0,
+        "instructions": "Leave empty to display the number of estates. This line appears beside the portfolio link."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

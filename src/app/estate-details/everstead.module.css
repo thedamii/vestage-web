@@ -1,0 +1,51 @@
+.page { padding:6.4rem 0 3rem; background:#f8f9f6; color:#18372e; }
+.wrap { width:min(92%,58rem); margin:auto; font-size:.85rem; line-height:1.55; }
+.back,.link { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.77rem; }
+.intro { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin:.8rem 0 1.3rem; }
+.intro h1 { font-size:clamp(2rem,4vw,3.35rem); line-height:1.04; letter-spacing:-.065em; font-weight:520; margin:.45rem 0; }
+.intro p,.wrap section > p { color:#53645d; max-width:72ch; }
+.status { display:inline-flex; align-items:center; gap:.4rem; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; }
+.status::before { content:""; width:.42rem; height:.42rem; border-radius:50%; background:#557154; }
+.cta { white-space:nowrap; background:#163d30; padding:.78rem 1.15rem; color:white; border-radius:4rem; font-size:.8rem; transition:background .25s,transform .25s; }
+.cta:hover { background:#315343; transform:translateY(-2px); }
+.panorama { position:relative; overflow:hidden; height:clamp(10.5rem,22vw,14.5rem); border-radius:.65rem; background:#dce3da; }
+.panorama img { object-position:center 52%; }
+.facts { display:grid; grid-template-columns:repeat(4,1fr); margin-top:1rem; border-block:1px solid #cdd5cb; padding:1rem 0; gap:1rem; }
+.facts dt { font-size:.67rem; text-transform:uppercase; letter-spacing:.075em; color:#53645d; }
+.facts dd { margin:.2rem 0 0; font-weight:560; font-size:.96rem; }
+.wrap section { padding:1.55rem 0; border-bottom:1px solid #cdd5cb; }
+.page .wrap h2 { margin:0 0 .65rem; font-size:1.23rem; line-height:1.2; letter-spacing:-.035em; font-weight:570; }
+.disclosure { margin-top:.6rem; }
+.disclosure summary { display:flex; align-items:center; gap:1rem; width:fit-content; min-height:2.75rem; cursor:pointer; font-weight:550; font-size:.79rem; }
+.disclosure summary::-webkit-details-marker { display:none; }
+.disclosure summary span { transition:transform .3s; }
+.disclosure[open] summary span { transform:rotate(45deg); }
+.disclosure ul { display:flex; flex-wrap:wrap; gap:.4rem; }
+.disclosure li { background:#e9eee6; border-radius:2rem; padding:.3rem .65rem; font-size:.75rem; }
+.prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(7.4rem,1fr)); gap:1px; background:#d7dfd4; border:1px solid #d7dfd4; border-radius:.55rem; overflow:hidden; margin:.9rem 0; }
+.prices div { display:grid; background:#f1f4ed; padding:.7rem; }
+.prices strong { font-weight:580; }
+.prices span { font-size:.76rem; }
+.switcher { display:flex; flex-wrap:wrap; gap:.3rem; margin-bottom:.8rem; }
+.switcher button { cursor:pointer; font-size:.76rem; padding:.6rem .75rem; border:1px solid #ced8ce; border-radius:2rem; transition:color .25s,background .25s; }
+.switcher button[aria-pressed="true"] { background:#173c30; color:white; }
+.switcher small { margin-left:.2rem; opacity:.8; }
+.page .thumbs > div { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,8.7rem),1fr)); gap:.65rem; }
+.thumbs button > span:first-child { border-radius:.45rem; }
+.thumbs button > span:nth-child(2) { font-size:.69rem; line-height:1.35; margin-top:.35rem; }
+.page .thumbs[data-doc="true"] > div { grid-template-columns:repeat(auto-fill,minmax(min(100%,8rem),8.5rem)); }
+.thumbs[data-doc="true"] button > span:first-child { aspect-ratio:1.1; background:#e6ebe3; }
+.thumbs[data-doc="true"] button > span:first-child img { object-fit:contain!important; }
+.link { text-decoration:underline; text-underline-offset:.25em; }
+.disclosure iframe { width:100%; height:13rem; border:0; border-radius:.55rem; }
+@keyframes rise { from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none} }
+@keyframes settle { from{transform:scale(1.045)}to{transform:scale(1)} }
+@media(prefers-reduced-motion:no-preference){
+ .intro,.facts,.thumbs,.disclosure[open] ul,.disclosure[open] iframe { animation:rise .42s ease-out both; }
+ .panorama img { animation:settle 1.4s cubic-bezier(.18,.6,.22,1) both; }
+ .thumbs button { transition:transform .2s; }
+ .thumbs button:hover { transform:translateY(-3px); }
+ @supports(animation-timeline:view()){.wrap section { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 18%; }}
+}
+@media(prefers-reduced-motion:reduce){.cta,.switcher button,.disclosure summary span{transition:none}.cta:hover{transform:none}}
+@media(max-width:600px){.intro{align-items:start;flex-direction:column}.facts{grid-template-columns:repeat(2,1fr)}.wrap section{padding:1.2rem 0}}

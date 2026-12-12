@@ -1,0 +1,62 @@
+[
+  {
+    "key": "group_vestage_campaign_landing",
+    "title": "Campaign \u2014 Estate marketing",
+    "fields": [
+      {
+        "key": "field_vestage_campaign_estate_name",
+        "name": "campaign_estate_name",
+        "label": "Estate name",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_estate_slug",
+        "name": "campaign_estate_slug",
+        "label": "Estate detail ID (optional)",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_photo",
+        "name": "campaign_photo",
+        "label": "Hero photograph",
+        "type": "image",
+        "return_format": "array"
+      },
+      {
+        "key": "field_vestage_campaign_highlights",
+        "name": "campaign_highlights",
+        "label": "Estate highlights (one per line)",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_campaign_form_heading",
+        "name": "campaign_form_heading",
+        "label": "Enquiry heading and hero button",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_form_copy",
+        "name": "campaign_form_copy",
+        "label": "Enquiry introduction",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_campaign_button",
+        "name": "campaign_button",
+        "label": "Submit button label",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "campaign"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true
+  }
+]

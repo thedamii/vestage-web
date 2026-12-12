@@ -1,0 +1,183 @@
+[
+  {
+    "key": "group_vestage_about_page",
+    "title": "About — Company page",
+    "fields": [
+      {
+        "key": "field_vestage_about_page_headline",
+        "name": "about_page_headline",
+        "label": "Hero heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_image",
+        "name": "about_page_image",
+        "label": "Hero photograph",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_about_page_button_label",
+        "name": "about_page_button_label",
+        "label": "Hero button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_button_url",
+        "name": "about_page_button_url",
+        "label": "Hero button destination",
+        "type": "text",
+        "instructions": "Enter a site path such as /estates or a full HTTPS URL. Fill in the button label too."
+      },
+      {
+        "key": "field_vestage_about_page_story_title",
+        "name": "about_page_story_title",
+        "label": "Company story heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_story",
+        "name": "about_page_story",
+        "label": "Company story",
+        "type": "textarea",
+        "rows": 4
+      },
+      {
+        "key": "field_vestage_about_page_principles_title",
+        "name": "about_page_principles_title",
+        "label": "Principles section heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_principle_1_title",
+        "name": "about_page_principle_1_title",
+        "label": "Principle 1 heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_principle_1_body",
+        "name": "about_page_principle_1_body",
+        "label": "Principle 1 description",
+        "type": "textarea",
+        "rows": 3
+      },
+      {
+        "key": "field_vestage_about_page_principle_2_title",
+        "name": "about_page_principle_2_title",
+        "label": "Principle 2 heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_principle_2_body",
+        "name": "about_page_principle_2_body",
+        "label": "Principle 2 description",
+        "type": "textarea",
+        "rows": 3
+      },
+      {
+        "key": "field_vestage_about_page_principle_3_title",
+        "name": "about_page_principle_3_title",
+        "label": "Principle 3 heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_principle_3_body",
+        "name": "about_page_principle_3_body",
+        "label": "Principle 3 description",
+        "type": "textarea",
+        "rows": 3
+      },
+      {
+        "key": "field_vestage_about_page_mission_title",
+        "name": "about_page_mission_title",
+        "label": "Mission title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_mission",
+        "name": "about_page_mission",
+        "label": "Mission",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_about_page_vision_title",
+        "name": "about_page_vision_title",
+        "label": "Vision title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_vision",
+        "name": "about_page_vision",
+        "label": "Vision",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_about_page_reasons_intro",
+        "name": "about_page_reasons_intro",
+        "label": "Reasons intro",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_about_page_contact_title",
+        "name": "about_page_contact_title",
+        "label": "Contact title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_contact_copy",
+        "name": "about_page_contact_copy",
+        "label": "Contact copy",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_about_page_contact_label",
+        "name": "about_page_contact_label",
+        "label": "Contact label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_contact_url",
+        "name": "about_page_contact_url",
+        "label": "Contact url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_about_page_photo_1",
+        "name": "about_page_photo_1",
+        "label": "Photo 1",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium"
+      },
+      {
+        "key": "field_vestage_about_page_photo_2",
+        "name": "about_page_photo_2",
+        "label": "Photo 2",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium"
+      },
+      {
+        "key": "field_vestage_about_page_photo_3",
+        "name": "about_page_photo_3",
+        "label": "Photo 3",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "0"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true
+  }
+]

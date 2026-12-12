@@ -1,0 +1,92 @@
+[
+  {
+    "key": "group_vestage_contact_page",
+    "title": "Contact \u2014 Page content",
+    "fields": [
+      {
+        "key": "field_vestage_contact_title",
+        "name": "contact_title",
+        "label": "Title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_contact_intro",
+        "name": "contact_intro",
+        "label": "Intro",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_contact_image",
+        "name": "contact_image",
+        "label": "Image",
+        "type": "image",
+        "return_format": "id"
+      },
+      {
+        "key": "field_vestage_contact_form_title",
+        "name": "contact_form_title",
+        "label": "Form Title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_contact_form_intro",
+        "name": "contact_form_intro",
+        "label": "Form Intro",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_contact_office_title",
+        "name": "contact_office_title",
+        "label": "Office Title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_contact_office_intro",
+        "name": "contact_office_intro",
+        "label": "Office Intro",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_contact_address",
+        "name": "contact_address",
+        "label": "Address",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_contact_branch",
+        "name": "contact_branch",
+        "label": "Branch",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_contact_hours",
+        "name": "contact_hours",
+        "label": "Hours",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_contact_email",
+        "name": "contact_email",
+        "label": "Email",
+        "type": "email"
+      },
+      {
+        "key": "field_vestage_contact_phone",
+        "name": "contact_phone",
+        "label": "Phone",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "0"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true
+  }
+]

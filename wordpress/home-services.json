@@ -1,0 +1,165 @@
+[
+  {
+    "key": "group_vestage_home_services",
+    "title": "Home — Services",
+    "fields": [
+      {
+        "key": "field_vestage_services_eyebrow",
+        "name": "services_eyebrow",
+        "label": "Section label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_services_headline",
+        "name": "services_headline",
+        "label": "Heading",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_services_summary",
+        "name": "services_summary",
+        "label": "Introduction",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_service_1_title",
+        "name": "service_1_title",
+        "label": "Service 1 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_service_1_summary",
+        "name": "service_1_summary",
+        "label": "Service 1 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_service_1_image",
+        "name": "service_1_image",
+        "label": "Service 1 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_service_1_button_label",
+        "name": "service_1_button_label",
+        "label": "Service 1 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_service_1_button_url",
+        "name": "service_1_button_url",
+        "label": "Service 1 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_service_2_title",
+        "name": "service_2_title",
+        "label": "Service 2 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_service_2_summary",
+        "name": "service_2_summary",
+        "label": "Service 2 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_service_2_image",
+        "name": "service_2_image",
+        "label": "Service 2 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_service_2_button_label",
+        "name": "service_2_button_label",
+        "label": "Service 2 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_service_2_button_url",
+        "name": "service_2_button_url",
+        "label": "Service 2 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_service_3_title",
+        "name": "service_3_title",
+        "label": "Service 3 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_service_3_summary",
+        "name": "service_3_summary",
+        "label": "Service 3 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_service_3_image",
+        "name": "service_3_image",
+        "label": "Service 3 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_service_3_button_label",
+        "name": "service_3_button_label",
+        "label": "Service 3 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_service_3_button_url",
+        "name": "service_3_button_url",
+        "label": "Service 3 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

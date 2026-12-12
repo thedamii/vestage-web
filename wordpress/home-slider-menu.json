@@ -1,0 +1,195 @@
+[
+  {
+    "key": "group_vestage_slider_menu",
+    "title": "Home \u2014 Slideshow and main menu",
+    "fields": [
+      {
+        "key": "field_vestage_hero_slide_1_headline",
+        "name": "hero_slide_1_headline",
+        "label": "Slide 1 headline",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_hero_slide_1_summary",
+        "name": "hero_slide_1_summary",
+        "label": "Slide 1 summary",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_hero_slide_1_image",
+        "name": "hero_slide_1_image",
+        "label": "Slide 1 image",
+        "type": "image",
+        "return_format": "id"
+      },
+      {
+        "key": "field_vestage_hero_slide_2_headline",
+        "name": "hero_slide_2_headline",
+        "label": "Slide 2 headline",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_hero_slide_2_summary",
+        "name": "hero_slide_2_summary",
+        "label": "Slide 2 summary",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_hero_slide_2_image",
+        "name": "hero_slide_2_image",
+        "label": "Slide 2 image",
+        "type": "image",
+        "return_format": "id"
+      },
+      {
+        "key": "field_vestage_hero_slide_3_headline",
+        "name": "hero_slide_3_headline",
+        "label": "Slide 3 headline",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_hero_slide_3_summary",
+        "name": "hero_slide_3_summary",
+        "label": "Slide 3 summary",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_hero_slide_3_image",
+        "name": "hero_slide_3_image",
+        "label": "Slide 3 image",
+        "type": "image",
+        "return_format": "id"
+      },
+      {
+        "key": "field_vestage_slider_welcome",
+        "name": "slider_welcome",
+        "label": "Hero welcome",
+        "type": "text",
+        "instructions": "White opening words, e.g. Welcome to. The em dash is added automatically."
+      },
+      {
+        "key": "field_vestage_slider_brand",
+        "name": "slider_brand",
+        "label": "Hero brand",
+        "type": "text",
+        "instructions": "Cream brand text after the welcome. The first slide reveals this line after the headline and buttons."
+      },
+      {
+        "key": "field_vestage_slider_primary_label",
+        "name": "slider_primary_label",
+        "label": "Hero primary label",
+        "type": "text",
+        "instructions": "Label for the white primary button, which turns green on hover."
+      },
+      {
+        "key": "field_vestage_slider_primary_url",
+        "name": "slider_primary_url",
+        "label": "Hero primary url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_slider_secondary_label",
+        "name": "slider_secondary_label",
+        "label": "Hero secondary label",
+        "type": "text",
+        "instructions": "Label for the white secondary button, which turns cream on hover."
+      },
+      {
+        "key": "field_vestage_slider_secondary_url",
+        "name": "slider_secondary_url",
+        "label": "Hero secondary url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_home_label",
+        "name": "menu_home_label",
+        "label": "Menu home label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_home_url",
+        "name": "menu_home_url",
+        "label": "Menu home url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_about_label",
+        "name": "menu_about_label",
+        "label": "Menu about label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_about_url",
+        "name": "menu_about_url",
+        "label": "Menu about url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_estates_label",
+        "name": "menu_estates_label",
+        "label": "Menu estates label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_portfolio_label",
+        "name": "menu_portfolio_label",
+        "label": "Menu portfolio label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_portfolio_url",
+        "name": "menu_portfolio_url",
+        "label": "Menu portfolio url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_blog_label",
+        "name": "menu_blog_label",
+        "label": "Menu blog label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_blog_url",
+        "name": "menu_blog_url",
+        "label": "Menu blog url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_contact_label",
+        "name": "menu_contact_label",
+        "label": "Menu contact label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_contact_url",
+        "name": "menu_contact_url",
+        "label": "Menu contact url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_cta_label",
+        "name": "menu_cta_label",
+        "label": "Menu cta label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_menu_cta_url",
+        "name": "menu_cta_url",
+        "label": "Menu cta url",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1,
+    "description": "Slides advance every seven seconds. Using either arrow starts a fresh seven-second interval."
+  }
+]
