@@ -1,0 +1,1945 @@
+[
+  {
+    "key": "group_vestage_estates_portfolio",
+    "title": "Estates — Portfolio",
+    "fields": [
+      {
+        "key": "field_vestage_portfolio_tab_overview",
+        "label": "Overview",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_portfolio_image",
+        "label": "Portfolio hero photograph",
+        "name": "portfolio_image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_portfolio_eyebrow",
+        "label": "Portfolio section label",
+        "name": "portfolio_eyebrow",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_1_label",
+        "label": "Figure 1 label — Estate profiles",
+        "name": "portfolio_stat_1_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_2_label",
+        "label": "Figure 2 label — Home types",
+        "name": "portfolio_stat_2_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_3_label",
+        "label": "Figure 3 label — Listed available",
+        "name": "portfolio_stat_3_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_stat_4_label",
+        "label": "Figure 4 label — Listed sold out",
+        "name": "portfolio_stat_4_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_filter_all_label",
+        "label": "Filter label — All estates",
+        "name": "portfolio_filter_all_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_filter_available_label",
+        "label": "Filter label — Available",
+        "name": "portfolio_filter_available_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_filter_sold_label",
+        "label": "Filter label — Sold out",
+        "name": "portfolio_filter_sold_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_1",
+        "label": "Estate 1",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_1_title",
+        "name": "estate_1_title",
+        "label": "Estate 1 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_slug",
+        "name": "estate_1_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "amber-hills",
+        "instructions": "Leave empty to use amber-hills. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_1_summary",
+        "name": "estate_1_summary",
+        "label": "Estate 1 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_1_image",
+        "name": "estate_1_image",
+        "label": "Estate 1 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_1_status",
+        "name": "estate_1_status",
+        "label": "Estate 1 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_availability",
+        "label": "Estate 1 — Portfolio availability",
+        "name": "estate_1_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_1_type",
+        "name": "estate_1_type",
+        "label": "Estate 1 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_area",
+        "name": "estate_1_area",
+        "label": "Estate 1 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_tenure",
+        "name": "estate_1_tenure",
+        "label": "Estate 1 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_location",
+        "name": "estate_1_location",
+        "label": "Estate 1 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_button_label",
+        "name": "estate_1_button_label",
+        "label": "Estate 1 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_1_button_url",
+        "name": "estate_1_button_url",
+        "label": "Estate 1 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_2",
+        "label": "Estate 2",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_2_title",
+        "name": "estate_2_title",
+        "label": "Estate 2 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_slug",
+        "name": "estate_2_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "everstead-estate-ii",
+        "instructions": "Leave empty to use everstead-estate-ii. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_2_summary",
+        "name": "estate_2_summary",
+        "label": "Estate 2 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_2_image",
+        "name": "estate_2_image",
+        "label": "Estate 2 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_2_status",
+        "name": "estate_2_status",
+        "label": "Estate 2 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_availability",
+        "label": "Estate 2 — Portfolio availability",
+        "name": "estate_2_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_2_type",
+        "name": "estate_2_type",
+        "label": "Estate 2 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_area",
+        "name": "estate_2_area",
+        "label": "Estate 2 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_tenure",
+        "name": "estate_2_tenure",
+        "label": "Estate 2 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_location",
+        "name": "estate_2_location",
+        "label": "Estate 2 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_button_label",
+        "name": "estate_2_button_label",
+        "label": "Estate 2 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_2_button_url",
+        "name": "estate_2_button_url",
+        "label": "Estate 2 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_3",
+        "label": "Estate 3",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_3_title",
+        "name": "estate_3_title",
+        "label": "Estate 3 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_slug",
+        "name": "estate_3_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "palm-court",
+        "instructions": "Leave empty to use palm-court. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_3_summary",
+        "name": "estate_3_summary",
+        "label": "Estate 3 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_3_image",
+        "name": "estate_3_image",
+        "label": "Estate 3 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_3_status",
+        "name": "estate_3_status",
+        "label": "Estate 3 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_availability",
+        "label": "Estate 3 — Portfolio availability",
+        "name": "estate_3_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_3_type",
+        "name": "estate_3_type",
+        "label": "Estate 3 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_area",
+        "name": "estate_3_area",
+        "label": "Estate 3 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_tenure",
+        "name": "estate_3_tenure",
+        "label": "Estate 3 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_location",
+        "name": "estate_3_location",
+        "label": "Estate 3 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_button_label",
+        "name": "estate_3_button_label",
+        "label": "Estate 3 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_3_button_url",
+        "name": "estate_3_button_url",
+        "label": "Estate 3 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_4",
+        "label": "Estate 4",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_4_title",
+        "name": "estate_4_title",
+        "label": "Estate 4 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_slug",
+        "name": "estate_4_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "arbour-walk",
+        "instructions": "Leave empty to use arbour-walk. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_4_summary",
+        "name": "estate_4_summary",
+        "label": "Estate 4 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_4_image",
+        "name": "estate_4_image",
+        "label": "Estate 4 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_4_status",
+        "name": "estate_4_status",
+        "label": "Estate 4 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_availability",
+        "label": "Estate 4 — Portfolio availability",
+        "name": "estate_4_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_4_type",
+        "name": "estate_4_type",
+        "label": "Estate 4 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_area",
+        "name": "estate_4_area",
+        "label": "Estate 4 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_tenure",
+        "name": "estate_4_tenure",
+        "label": "Estate 4 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_location",
+        "name": "estate_4_location",
+        "label": "Estate 4 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_button_label",
+        "name": "estate_4_button_label",
+        "label": "Estate 4 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_4_button_url",
+        "name": "estate_4_button_url",
+        "label": "Estate 4 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_estate_5",
+        "label": "Estate 5",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_estate_5_title",
+        "name": "estate_5_title",
+        "label": "Estate 5 — Title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_slug",
+        "name": "estate_5_slug",
+        "label": "Public listing ID",
+        "type": "text",
+        "placeholder": "the-grove",
+        "instructions": "Leave empty to use the-grove. For a different ID use a unique lowercase slug with hyphens. Match the child page slug to this ID."
+      },
+      {
+        "key": "field_vestage_estate_5_summary",
+        "name": "estate_5_summary",
+        "label": "Estate 5 — Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_estate_5_image",
+        "name": "estate_5_image",
+        "label": "Estate 5 — Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_estate_5_status",
+        "name": "estate_5_status",
+        "label": "Estate 5 — Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_availability",
+        "label": "Estate 5 — Portfolio availability",
+        "name": "estate_5_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_estate_5_type",
+        "name": "estate_5_type",
+        "label": "Estate 5 — Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_area",
+        "name": "estate_5_area",
+        "label": "Estate 5 — Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_tenure",
+        "name": "estate_5_tenure",
+        "label": "Estate 5 — Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_location",
+        "name": "estate_5_location",
+        "label": "Estate 5 — Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_button_label",
+        "name": "estate_5_button_label",
+        "label": "Estate 5 — Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_estate_5_button_url",
+        "name": "estate_5_button_url",
+        "label": "Estate 5 — Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      },
+      {
+        "key": "field_vestage_portfolio_tab_process",
+        "label": "Acquisition",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_portfolio_process_title",
+        "label": "Acquisition process — Heading",
+        "name": "portfolio_process_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_process_summary",
+        "label": "Acquisition process — Summary",
+        "name": "portfolio_process_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_process_button_label",
+        "label": "Acquisition process — Button label",
+        "name": "portfolio_process_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_process_button_url",
+        "label": "Acquisition process — Button destination",
+        "name": "portfolio_process_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "For homepage sections use /#visit or /#inspections. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_portfolio_step_1_title",
+        "label": "Step 1 — Title",
+        "name": "portfolio_step_1_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_1_summary",
+        "label": "Step 1 — Description",
+        "name": "portfolio_step_1_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_step_2_title",
+        "label": "Step 2 — Title",
+        "name": "portfolio_step_2_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_2_summary",
+        "label": "Step 2 — Description",
+        "name": "portfolio_step_2_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_step_3_title",
+        "label": "Step 3 — Title",
+        "name": "portfolio_step_3_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_3_summary",
+        "label": "Step 3 — Description",
+        "name": "portfolio_step_3_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_step_4_title",
+        "label": "Step 4 — Title",
+        "name": "portfolio_step_4_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_step_4_summary",
+        "label": "Step 4 — Description",
+        "name": "portfolio_step_4_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_tab_enquiry",
+        "label": "Enquiry",
+        "name": "",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_title",
+        "label": "Enquiry panel — Heading",
+        "name": "portfolio_enquiry_title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_summary",
+        "label": "Enquiry panel — Summary",
+        "name": "portfolio_enquiry_summary",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_button_label",
+        "label": "Enquiry panel — Button label",
+        "name": "portfolio_enquiry_button_label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_portfolio_enquiry_button_url",
+        "label": "Enquiry panel — Button destination",
+        "name": "portfolio_enquiry_button_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "For homepage sections use /#visit or /#inspections. Set the label and destination together."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1,
+    "description": "Choose the published Estates page in Settings → Location Rules. This group supplies its portfolio and the estate cards used across the site."
+  },
+  {
+    "key": "group_vestage_listing_card",
+    "title": "Estate card",
+    "fields": [
+      {
+        "key": "field_vestage_listing_summary",
+        "name": "listing_summary",
+        "label": "Description",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": "",
+        "instructions": "Optional override. Leave blank to inherit the estate overview or hero image."
+      },
+      {
+        "key": "field_vestage_listing_image",
+        "name": "listing_image",
+        "label": "Card image",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all",
+        "instructions": "Optional override. Leave blank to inherit the estate overview or hero image."
+      },
+      {
+        "key": "field_vestage_listing_status",
+        "name": "listing_status",
+        "label": "Availability status",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_listing_availability",
+        "label": "Portfolio availability",
+        "name": "listing_availability",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "auto": "Use the estate’s existing status",
+          "unspecified": "Not confirmed",
+          "available": "Available",
+          "sold-out": "Sold out",
+          "coming-soon": "Coming soon",
+          "selling-fast": "Selling fast",
+          "archived": "Archived (hide listing)"
+        },
+        "return_format": "value",
+        "default_value": "auto"
+      },
+      {
+        "key": "field_vestage_listing_type",
+        "name": "listing_type",
+        "label": "Home type",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_listing_area",
+        "name": "listing_area",
+        "label": "Land area",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_listing_tenure",
+        "name": "listing_tenure",
+        "label": "Land title",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_listing_location",
+        "name": "listing_location",
+        "label": "Location",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_listing_button_label",
+        "name": "listing_button_label",
+        "label": "Link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_listing_button_url",
+        "name": "listing_button_url",
+        "label": "Link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Enter an HTTPS address, a site path, or a section link such as #estates."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1,
+    "description": "The page title and slug identify this estate. Use paragraph blocks for the overview."
+  },
+  {
+    "key": "group_vestage_estate_details",
+    "title": "Estate — Listing details",
+    "fields": [
+      {
+        "key": "field_vestage_detail_tab_details",
+        "name": "",
+        "label": "Estate details",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_hero_image",
+        "name": "detail_hero_image",
+        "label": "Hero image",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_note",
+        "name": "detail_note",
+        "label": "Developer’s note",
+        "type": "textarea",
+        "rows": 3
+      },
+      {
+        "key": "field_vestage_detail_features",
+        "name": "detail_features",
+        "label": "Estate features",
+        "type": "textarea",
+        "rows": 5,
+        "instructions": "One per line. Use numbered icon fields below, or enter Feature name | https://example.com/icon.png for any row."
+      },
+      {
+        "key": "field_vestage_detail_sizes",
+        "name": "detail_sizes",
+        "label": "Available Plot Sizes",
+        "type": "textarea",
+        "rows": 4,
+        "instructions": "Enter one size | price per line, for example 250sqm | ₦18,000,000. Use verified prices only. A missing price displays the price request label. To suppress sample sizes, enable Use only editor content."
+      },
+      {
+        "key": "field_vestage_detail_price",
+        "name": "detail_price",
+        "label": "Starting price",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_price_note",
+        "name": "detail_price_note",
+        "label": "Price qualifier",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_payment",
+        "name": "detail_payment",
+        "label": "Payment period or schedule",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_phone",
+        "name": "detail_phone",
+        "label": "Agent telephone",
+        "type": "text",
+        "instructions": "Fallback number when Vestage General → Phone is blank. If both are blank, the shared footer phone is used."
+      },
+      {
+        "key": "field_vestage_detail_button_label",
+        "name": "detail_button_label",
+        "label": "Enquiry button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_button_url",
+        "name": "detail_button_url",
+        "label": "Enquiry button destination",
+        "type": "text",
+        "instructions": "Enter an HTTPS URL, site path or homepage section link."
+      },
+      {
+        "key": "field_vestage_detail_tab_media",
+        "name": "",
+        "label": "Plans, tour and map",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_plan_image",
+        "name": "detail_plan_image",
+        "label": "Estate layout plan",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tour_url",
+        "name": "detail_tour_url",
+        "label": "Video tour URL",
+        "type": "url"
+      },
+      {
+        "key": "field_vestage_detail_coordinates",
+        "name": "detail_coordinates",
+        "label": "Latitude, longitude",
+        "type": "text",
+        "instructions": "Enter the verified decimal latitude and longitude separated by a comma."
+      },
+      {
+        "key": "field_vestage_detail_tab_gallery",
+        "name": "",
+        "label": "Photo gallery",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_gallery_1",
+        "name": "detail_gallery_1",
+        "label": "Gallery photograph 1",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_2",
+        "name": "detail_gallery_2",
+        "label": "Gallery photograph 2",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_3",
+        "name": "detail_gallery_3",
+        "label": "Gallery photograph 3",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_4",
+        "name": "detail_gallery_4",
+        "label": "Gallery photograph 4",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_5",
+        "name": "detail_gallery_5",
+        "label": "Gallery photograph 5",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_6",
+        "name": "detail_gallery_6",
+        "label": "Gallery photograph 6",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_7",
+        "name": "detail_gallery_7",
+        "label": "Gallery photograph 7",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_8",
+        "name": "detail_gallery_8",
+        "label": "Gallery photograph 8",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_9",
+        "name": "detail_gallery_9",
+        "label": "Gallery photograph 9",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_10",
+        "name": "detail_gallery_10",
+        "label": "Gallery photograph 10",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_11",
+        "name": "detail_gallery_11",
+        "label": "Gallery photograph 11",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_gallery_12",
+        "name": "detail_gallery_12",
+        "label": "Gallery photograph 12",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tab_prototypes",
+        "name": "",
+        "label": "Prototypes",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_prototype_1",
+        "name": "detail_prototype_1",
+        "label": "Prototype illustration 1",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_2",
+        "name": "detail_prototype_2",
+        "label": "Prototype illustration 2",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_3",
+        "name": "detail_prototype_3",
+        "label": "Prototype illustration 3",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_4",
+        "name": "detail_prototype_4",
+        "label": "Prototype illustration 4",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_5",
+        "name": "detail_prototype_5",
+        "label": "Prototype illustration 5",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_prototype_6",
+        "name": "detail_prototype_6",
+        "label": "Prototype illustration 6",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tab_banners",
+        "name": "",
+        "label": "Banners",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_banner_1",
+        "name": "detail_banner_1",
+        "label": "Promotional banner 1",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_banner_2",
+        "name": "detail_banner_2",
+        "label": "Promotional banner 2",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_banner_3",
+        "name": "detail_banner_3",
+        "label": "Promotional banner 3",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_tab_headings",
+        "name": "",
+        "label": "Section headings",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_detail_about_heading",
+        "name": "detail_about_heading",
+        "label": "About heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_features_heading",
+        "name": "detail_features_heading",
+        "label": "Features heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_sizes_heading",
+        "name": "detail_sizes_heading",
+        "label": "Plot sizes heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_plan_heading",
+        "name": "detail_plan_heading",
+        "label": "Estate plans heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_tour_heading",
+        "name": "detail_tour_heading",
+        "label": "Video tour heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_gallery_heading",
+        "name": "detail_gallery_heading",
+        "label": "Gallery heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_prototypes_heading",
+        "name": "detail_prototypes_heading",
+        "label": "Prototypes heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_banners_heading",
+        "name": "detail_banners_heading",
+        "label": "Social media banners heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_detail_map_heading",
+        "name": "detail_map_heading",
+        "label": "Map heading",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1,
+    "description": "Select the Estates page as the Page Parent in Location Rules. The same fields appear on each child listing."
+  },
+  {
+    "key": "group_vestage_sale",
+    "title": "Estate publishing and payment",
+    "fields": [
+      {
+        "key": "field_vestage_detail_deposit",
+        "label": "Initial deposit and conditions",
+        "name": "detail_deposit",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_detail_visibility",
+        "label": "Visibility",
+        "name": "detail_visibility",
+        "type": "select",
+        "choices": {
+          "public": "Show when published",
+          "archived": "Archived"
+        },
+        "default_value": "public"
+      },
+      {
+        "key": "field_vestage_detail_sales_status",
+        "label": "Sales status override",
+        "name": "detail_sales_status",
+        "type": "select",
+        "choices": {
+          "": "Use card availability",
+          "available": "Available",
+          "selling-fast": "Selling fast",
+          "coming-soon": "Coming soon",
+          "sold-out": "Sold out"
+        },
+        "allow_null": 1
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_vestage_presentation",
+    "title": "Estate page presentation",
+    "show_in_rest": 1,
+    "active": true,
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "fields": [
+      {
+        "key": "field_vestage_detail_custom_only",
+        "name": "detail_custom_only",
+        "label": "Use only editor content for optional sections",
+        "type": "true_false",
+        "instructions": "Disable the built-in plans, features, media, maps and tour. Add your own above."
+      },
+      {
+        "key": "field_vestage_detail_hide_phone",
+        "name": "detail_hide_phone",
+        "label": "Hide call button",
+        "type": "true_false",
+        "instructions": ""
+      },
+      {
+        "key": "field_vestage_detail_hide_process",
+        "name": "detail_hide_process",
+        "label": "Hide acquisition section",
+        "type": "true_false",
+        "instructions": "Edit shared acquisition content on Home."
+      },
+      {
+        "key": "field_vestage_detail_label_price",
+        "name": "detail_label_price",
+        "label": "Selling from label",
+        "type": "text",
+        "instructions": "Default: Selling from"
+      },
+      {
+        "key": "field_vestage_detail_label_availability",
+        "name": "detail_label_availability",
+        "label": "Availability label",
+        "type": "text",
+        "instructions": "Default: Availability"
+      },
+      {
+        "key": "field_vestage_detail_label_sold",
+        "name": "detail_label_sold",
+        "label": "Sold out label",
+        "type": "text",
+        "instructions": "Default: Sold out"
+      },
+      {
+        "key": "field_vestage_detail_label_request",
+        "name": "detail_label_request",
+        "label": "Price on request label",
+        "type": "text",
+        "instructions": "Default: Price on request"
+      },
+      {
+        "key": "field_vestage_detail_label_location",
+        "name": "detail_label_location",
+        "label": "Location label",
+        "type": "text",
+        "instructions": "Default: Location"
+      },
+      {
+        "key": "field_vestage_detail_label_area",
+        "name": "detail_label_area",
+        "label": "Surface Area label",
+        "type": "text",
+        "instructions": "Default: Surface Area"
+      },
+      {
+        "key": "field_vestage_detail_label_tenure",
+        "name": "detail_label_tenure",
+        "label": "Title Document label",
+        "type": "text",
+        "instructions": "Default: Title Document"
+      },
+      {
+        "key": "field_vestage_detail_label_status",
+        "name": "detail_label_status",
+        "label": "Status label",
+        "type": "text",
+        "instructions": "Default: Status"
+      },
+      {
+        "key": "field_vestage_detail_label_call",
+        "name": "detail_label_call",
+        "label": "Call Agent label",
+        "type": "text",
+        "instructions": "Default: Call Agent"
+      },
+      {
+        "key": "field_vestage_detail_label_note",
+        "name": "detail_label_note",
+        "label": "Developer’s Note / Extras label",
+        "type": "text",
+        "instructions": "Default: Developer’s Note / Extras"
+      },
+      {
+        "key": "field_vestage_detail_label_watch",
+        "name": "detail_label_watch",
+        "label": "Watch the estate tour label",
+        "type": "text",
+        "instructions": "Default: Watch the estate tour"
+      },
+      {
+        "key": "field_vestage_detail_label_directions",
+        "name": "detail_label_directions",
+        "label": "Open directions label",
+        "type": "text",
+        "instructions": "Default: Open directions"
+      },
+      {
+        "key": "field_vestage_detail_label_concept",
+        "name": "detail_label_concept",
+        "label": "Illustrative listing label",
+        "type": "text",
+        "instructions": "Default: Illustrative listing"
+      },
+      {
+        "key": "field_vestage_detail_label_download",
+        "name": "detail_label_download",
+        "label": "Download label",
+        "type": "text",
+        "instructions": "Default: Download"
+      },
+      {
+        "key": "field_vestage_detail_label_full",
+        "name": "detail_label_full",
+        "label": "Full size label",
+        "type": "text",
+        "instructions": "Default: Full size"
+      },
+      {
+        "key": "field_vestage_detail_overview",
+        "name": "detail_overview",
+        "label": "Estate overview",
+        "type": "textarea",
+        "instructions": "Optional override for the WordPress page paragraphs."
+      },
+      {
+        "key": "field_vestage_detail_process_heading",
+        "name": "detail_process_heading",
+        "label": "Acquisition heading",
+        "type": "text",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_process_summary",
+        "name": "detail_process_summary",
+        "label": "Acquisition summary",
+        "type": "textarea",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_process_label",
+        "name": "detail_process_label",
+        "label": "Acquisition button label",
+        "type": "text",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_process_url",
+        "name": "detail_process_url",
+        "label": "Acquisition button destination",
+        "type": "text",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_1_title",
+        "name": "detail_step_1_title",
+        "label": "Acquisition step 1 title",
+        "type": "text",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_1_summary",
+        "name": "detail_step_1_summary",
+        "label": "Acquisition step 1 description",
+        "type": "textarea",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_2_title",
+        "name": "detail_step_2_title",
+        "label": "Acquisition step 2 title",
+        "type": "text",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_2_summary",
+        "name": "detail_step_2_summary",
+        "label": "Acquisition step 2 description",
+        "type": "textarea",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_3_title",
+        "name": "detail_step_3_title",
+        "label": "Acquisition step 3 title",
+        "type": "text",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_3_summary",
+        "name": "detail_step_3_summary",
+        "label": "Acquisition step 3 description",
+        "type": "textarea",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_4_title",
+        "name": "detail_step_4_title",
+        "label": "Acquisition step 4 title",
+        "type": "text",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      },
+      {
+        "key": "field_vestage_detail_step_4_summary",
+        "name": "detail_step_4_summary",
+        "label": "Acquisition step 4 description",
+        "type": "textarea",
+        "instructions": "Leave blank to inherit the Home acquisition section."
+      }
+    ]
+  },
+  {
+    "key": "group_vestage_amenities",
+    "title": "Plot options and feature icons",
+    "active": true,
+    "show_in_rest": 1,
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "fields": [
+      {
+        "key": "field_vestage_detail_disable_installments",
+        "name": "detail_disable_installments",
+        "label": "Hide installment badge",
+        "type": "true_false",
+        "instructions": "Turn this on when installments are not offered. Sold listings hide it automatically."
+      },
+      {
+        "key": "field_vestage_detail_installments_label",
+        "name": "detail_installments_label",
+        "label": "Installment badge",
+        "type": "text",
+        "instructions": "Default: Installment payment supported"
+      },
+      {
+        "key": "field_vestage_detail_sizes_empty",
+        "name": "detail_sizes_empty",
+        "label": "Missing plot sizes message",
+        "type": "text",
+        "instructions": "Shown when no sizes are provided."
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_1",
+        "name": "detail_feature_icon_1",
+        "label": "Feature 1 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 1.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_2",
+        "name": "detail_feature_icon_2",
+        "label": "Feature 2 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 2.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_3",
+        "name": "detail_feature_icon_3",
+        "label": "Feature 3 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 3.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_4",
+        "name": "detail_feature_icon_4",
+        "label": "Feature 4 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 4.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_5",
+        "name": "detail_feature_icon_5",
+        "label": "Feature 5 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 5.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_6",
+        "name": "detail_feature_icon_6",
+        "label": "Feature 6 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 6.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_7",
+        "name": "detail_feature_icon_7",
+        "label": "Feature 7 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 7.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_8",
+        "name": "detail_feature_icon_8",
+        "label": "Feature 8 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 8.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_9",
+        "name": "detail_feature_icon_9",
+        "label": "Feature 9 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 9.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_10",
+        "name": "detail_feature_icon_10",
+        "label": "Feature 10 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 10.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_11",
+        "name": "detail_feature_icon_11",
+        "label": "Feature 11 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 11.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_12",
+        "name": "detail_feature_icon_12",
+        "label": "Feature 12 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 12.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_13",
+        "name": "detail_feature_icon_13",
+        "label": "Feature 13 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 13.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_14",
+        "name": "detail_feature_icon_14",
+        "label": "Feature 14 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 14.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_15",
+        "name": "detail_feature_icon_15",
+        "label": "Feature 15 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 15.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_16",
+        "name": "detail_feature_icon_16",
+        "label": "Feature 16 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 16.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_17",
+        "name": "detail_feature_icon_17",
+        "label": "Feature 17 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 17.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_18",
+        "name": "detail_feature_icon_18",
+        "label": "Feature 18 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 18.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_19",
+        "name": "detail_feature_icon_19",
+        "label": "Feature 19 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 19.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_20",
+        "name": "detail_feature_icon_20",
+        "label": "Feature 20 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 20.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      }
+    ]
+  },
+  {
+    "key": "group_vestage_estate_summary",
+    "title": "Estate summary and brochure",
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true,
+    "fields": [
+      {
+        "key": "field_vestage_detail_brochure",
+        "name": "detail_brochure",
+        "label": "Estate brochure",
+        "type": "file",
+        "instructions": "Upload a PDF for automatic email delivery. Files above 8 MB are emailed as links. Without a PDF, requests appear in Form Entries for manual follow-up.",
+        "return_format": "id",
+        "mime_types": "pdf",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_summary_plan",
+        "name": "detail_summary_plan",
+        "label": "Payment plan summary",
+        "type": "text",
+        "instructions": "Optional short version for the summary. Defaults to the existing payment terms."
+      },
+      {
+        "key": "field_vestage_detail_summary_title_label",
+        "name": "detail_summary_title_label",
+        "label": "Title label",
+        "type": "text",
+        "instructions": "Default: Title"
+      },
+      {
+        "key": "field_vestage_detail_summary_price_label",
+        "name": "detail_summary_price_label",
+        "label": "Starting price label",
+        "type": "text",
+        "instructions": "Default: Starting price"
+      },
+      {
+        "key": "field_vestage_detail_summary_plan_label",
+        "name": "detail_summary_plan_label",
+        "label": "Payment plan label",
+        "type": "text",
+        "instructions": "Default: Payment plan"
+      },
+      {
+        "key": "field_vestage_detail_brochure_label",
+        "name": "detail_brochure_label",
+        "label": "Brochure label",
+        "type": "text",
+        "instructions": "Default: Brochure"
+      },
+      {
+        "key": "field_vestage_detail_summary_missing",
+        "name": "detail_summary_missing",
+        "label": "On request label",
+        "type": "text",
+        "instructions": "Default: On request"
+      }
+    ]
+  },
+  {
+    "key": "group_vestage_brochure_email",
+    "title": "Brochure email form",
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true,
+    "fields": [
+      {
+        "name": "detail_brochure_trigger",
+        "key": "field_vestage_detail_brochure_trigger",
+        "type": "text",
+        "label": "Brochure button",
+        "instructions": "Default: Get brochure"
+      },
+      {
+        "name": "detail_brochure_submit",
+        "key": "field_vestage_detail_brochure_submit",
+        "type": "text",
+        "label": "Send button",
+        "instructions": "Default: Email me the brochure"
+      }
+    ]
+  }
+]

@@ -1,20 +1,22 @@
+import Arrow from "@/app/arrow";
+import Acquisition from "./acquisition";
+import EstateImage from "@/app/estate-image";
+import {seo} from "@/lib/seo";
+import Newsletter from "./newsletter";
 import loadingStyles from "./home-loader.module.css";
-import type { Metadata } from "next";
 import HomepageHero from "./homepage-hero";
+import { ServiceCarousel } from "./homepage-motion";
 import HomepageAbout from "./homepage-about";
 import HomepageHeader from "./homepage-header";
 import { Figures, HomepageFooter, Journal, Testimonials } from "./homepage-editorial";
 import { Estates, Services, Team } from "./homepage-sections";
-import { connection } from "next/server";
+import {cacheTag,cacheLife} from "next/cache";
 import { Suspense } from "react";
 import { getHomepage } from "@/lib/homepage";
 import styles from "./homepage.module.css";
 
 
-export const metadata: Metadata = {
-  title: "Vestage Limited | Real Estate",
-  description: "Explore Vestage estates in Abuja. Compare plots, enquire about prices and find out how to inspect the land.",
-};
+export function generateMetadata() {return seo("/","Vestage Limited | Real Estate","Explore estates in Abuja, compare plots and arrange a site inspection with Vestage Limited.");}
 
 function ActionLink({
   link,
@@ -27,20 +29,22 @@ function ActionLink({
 
   return (
     <a className={className} href={link.href}>
-      {link.label} <span aria-hidden="true">↗</span>
+      {link.label} <span aria-hidden="true"><Arrow diagonal/></span>
     </a>
   );
 }
 
 async function Homepage() {
-  await connection();
-  const { header, hero, introduction, aboutFeature, collection, approach, inspection, services, estates, team, faq, visit, footer, figures, testimonials, posts, journal } = await getHomepage();
+  "use cache";
+  cacheTag("vestage-content");
+  cacheLife({stale:30,revalidate:60,expire:86400});
+  const { header, hero, introduction, aboutFeature, approach, highlights, acquisition, services, estates, team, faq, newsletter, footer, figures, testimonials, posts, journal } = await getHomepage();
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.home}`}>
       <HomepageHeader header={header} />
 
-      <main id="top">
+      <main id="main-content" tabIndex={-1}>
         <HomepageHero hero={hero} />
 
         {aboutFeature.display !== "feature" && <section id="about" className={styles.intro} aria-labelledby="intro-heading">
@@ -52,33 +56,12 @@ async function Homepage() {
           </div>
           <figure className={styles.introFigure}>
             {/* WordPress supplies the published media URL. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={introduction.image.url} alt={introduction.image.alt} loading="lazy" />
+            <EstateImage image={introduction.image} sizes="(max-width:720px) 95vw, 45vw" />
             {introduction.image.placeholder && <figcaption>Placeholder imagery</figcaption>}
           </figure>
         </section>}
         {aboutFeature.display !== "original" && <HomepageAbout content={aboutFeature} />}
-        <section id="collection" className={styles.collection} aria-labelledby="collection-heading">
-          <div className={styles.collectionHeading}>
-            <h2 id="collection-heading">{collection.headline}</h2>
-            <p className={styles.summary}>{collection.summary}</p>
-          </div>
-          <div className={styles.propertyGrid}>
-            {collection.properties.map(property => (
-              <article key={property.key} className={styles.property}>
-                <figure>
-                  {/* Native images use the contractor’s WordPress media URLs. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={property.image.url} alt={property.image.alt} loading="lazy" />
-                  {property.image.placeholder && <figcaption>Placeholder imagery</figcaption>}
-                </figure>
-                <h3>{property.title}</h3>
-                <p className={styles.summary}>{property.summary}</p>
-                <ActionLink link={property.button} className={styles.propertyLink} />
-              </article>
-            ))}
-          </div>
-        </section>
+        <ServiceCarousel slides={highlights} />
         <section id="approach" className={styles.approach} aria-labelledby="approach-heading">
           <div className={styles.approachInner}>
             <div>
@@ -97,22 +80,7 @@ async function Homepage() {
         </section>
         <Services services={services} />
         <Estates estates={estates} />
-        <section id="inspections" className={styles.inspection} aria-labelledby="inspection-heading">
-          <div className={styles.inspectionInner}>
-            <div>
-              <p className={styles.eyebrow}>{inspection.eyebrow}</p>
-              <h2 id="inspection-heading">{inspection.headline}</h2>
-              <p className={styles.summary}>{inspection.summary}</p>
-              <ActionLink link={inspection.button} className={styles.inspectionButton} />
-            </div>
-            <figure className={styles.inspectionFigure}>
-              {/* The contractor can replace this photograph with a WordPress media attachment. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={inspection.image.url} alt={inspection.image.alt} loading="lazy" />
-              {inspection.image.placeholder && <figcaption>Placeholder imagery</figcaption>}
-            </figure>
-          </div>
-        </section>
+        <Acquisition acquisition={acquisition} />
         <Figures figures={figures} />
         <Team team={team} />
         <Testimonials reviews={testimonials} />
@@ -131,13 +99,13 @@ async function Homepage() {
             ))}
           </div>
         </section>
-        <section id="visit" className={styles.visit} aria-labelledby="visit-heading">
+        <section id="visit" className={styles.visit} aria-labelledby="newsletter-heading">
           <div className={styles.visitInner}>
             <div>
-              <h2 id="visit-heading">{visit.headline}</h2>
-              <p className={styles.summary}>{visit.summary}</p>
+              <h2 id="newsletter-heading">{newsletter.title}</h2>
+              <p className={styles.summary}>{newsletter.summary}</p>
             </div>
-            <ActionLink link={visit.button} className={styles.inspectionButton} />
+            <Newsletter button={newsletter.button} notice={newsletter.notice} />
           </div>
         </section>
       </main>

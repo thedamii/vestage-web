@@ -1,9 +1,12 @@
+import { cache } from "react";
+import { cmsRead } from "./cms";
 import eversteadContent from "./everstead-ii.json";
 import amberContent from "./amber-hills.json";
 import { decodeHTML } from "entities";
 import { estateCatalog, type EstateMedia } from "./estate-catalog";
 
 type CmsImage = {
+  srcSet?: string;
   url: string;
   alt: string;
   placeholder?: boolean;
@@ -17,40 +20,56 @@ function text(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
-async function readWordPress(path: string): Promise<unknown> {
-  const baseUrl = process.env.WORDPRESS_URL;
+async function readWordPress(path:string) {
+  return (await cmsRead(path)).body;
+}
 
-  if (!baseUrl) {
-    throw new Error("Set WORDPRESS_URL in .env.local.");
+// A single REST request per render batch, with no shared mutable state across requests.
+const mediaQueue = cache(() => new Map<number, (value: CmsImage | null) => void>());
+
+function mediaImage(media: Record<string,unknown>): CmsImage | null {
+  const url = text(media.source_url);
+  if (!url) return null;
+  const details = media.media_details;
+  const widths = new Map<number,string>();
+  if (isRecord(details) && isRecord(details.sizes)) {
+    const ratio = Number(details.width) / Number(details.height);
+    for (const size of Object.values(details.sizes)) {
+      if (!isRecord(size) || !text(size.source_url)) continue;
+      const width = Number(size.width);
+      if (width >= 300 && Math.abs(width / Number(size.height) - ratio) < .02)
+        widths.set(width,text(size.source_url));
+    }
+    if (widths.size) widths.set(Number(details.width),url);
   }
+  return {url,alt:text(media.alt_text),srcSet:Array.from(widths,([w,u])=>u+" "+w+"w").join(", ") || undefined};
+}
 
-  const response = await fetch(new URL(path, baseUrl), {
-    cache: "no-store",
-    signal: AbortSignal.timeout(10_000),
+const getImage = cache(async (id:unknown):Promise<CmsImage|null> => {
+  if (typeof id !== "number" || !Number.isInteger(id) || id <= 0) return null;
+  const queue=mediaQueue();
+  return new Promise(resolve=>{
+    queue.set(id,resolve);
+    if(queue.size!==1) return;
+    queueMicrotask(async()=>{
+      const batch=new Map(queue);
+      queue.clear();
+      const ids=Array.from(batch.keys()).sort((a,b)=>a-b);
+      const results=new Map<number,CmsImage|null>();
+      try {
+        for(let start=0;start<ids.length;start+=100){
+          const include=ids.slice(start,start+100).join(",");
+          const items=await readWordPress("/wp-json/wp/v2/media?include="+include+"&per_page=100&_fields=id,source_url,alt_text,media_details");
+          for(const item of items) results.set(item.id,mediaImage(item));
+        }
+      } catch(error) {
+        console.error("WordPress media batch failed",error);
+      } finally {
+        batch.forEach((finish,key)=>finish(results.get(key)??null));
+      }
+    });
   });
-
-  if (!response.ok) {
-    throw new Error(`WordPress returned HTTP ${response.status} for ${path}.`);
-  }
-
-  return response.json();
-}
-
-async function getImage(id: unknown): Promise<CmsImage | null> {
-  if (typeof id !== "number" || !Number.isInteger(id) || id <= 0) {
-    return null;
-  }
-
-  const media = await readWordPress(
-    `/wp-json/wp/v2/media/${id}?_fields=source_url,alt_text`,
-  );
-
-  if (!isRecord(media) || !text(media.source_url)) {
-    throw new Error(`WordPress media item ${id} is missing its image URL.`);
-  }
-
-  return { url: text(media.source_url), alt: text(media.alt_text) };
-}
+});
 
 function buttonDestination(value: unknown): string | null {
   const href = text(value);
@@ -82,8 +101,10 @@ function pageIntroduction(page?: { content?: { rendered?: string }; excerpt?: un
   return plainPostText({ rendered: paragraph }) || plainPostText(page?.excerpt);
 }
 
-async function readSitePages(extraPage?: "about" | "contact" | "services" | "team") {
+export async function readSitePages() {
   const defaults = {
+    pageSeo: {} as Record<string,Record<string,unknown>>,
+    company: {} as Record<string,string>,
     fields: {} as Record<string, unknown>,
     estateFields: {} as Record<string, unknown>,
     aboutFields: {} as Record<string, unknown>,
@@ -93,7 +114,6 @@ async function readSitePages(extraPage?: "about" | "contact" | "services" | "tea
     teamIntro: "",
     servicesTitle: "",
     servicesIntro: "",
-    contactFields: {} as Record<string, unknown>,
     aboutTitle: "",
     aboutIntro: "",
     portfolioPageId: 0,
@@ -105,22 +125,34 @@ async function readSitePages(extraPage?: "about" | "contact" | "services" | "tea
   if (!process.env.WORDPRESS_URL) return defaults;
   try {
     const pages = await readWordPress(
-      `/wp-json/wp/v2/pages?slug=home,journal,estates${extraPage ? "," + extraPage : ""}&per_page=6&_fields=id,slug,acf,title,excerpt,content`,
+      `/wp-json/wp/v2/pages?slug=home,journal,estates,contact,about,services,team&per_page=7&_fields=id,slug,acf,title,excerpt,content,vestage_listings,vestage_company`,
     );
-    if (!Array.isArray(pages)) return defaults;
+    if (!Array.isArray(pages) || !pages.length) throw new Error("WordPress returned no site pages");
     const team = pages.find(page => page?.slug === "team");
     const services = pages.find(page => page?.slug === "services");
-    const contact = pages.find(page => page?.slug === "contact");
     const about = pages.find(page => page?.slug === "about");
     const home = pages.find(page => page?.slug === "home");
     const journal = pages.find(page => page?.slug === "journal");
     const estates = pages.find(page => page?.slug === "estates");
-    const fields = isRecord(home?.acf) ? home.acf : defaults.fields;
+    const contact = pages.find(page => page?.slug === "contact");
+    const company:Record<string,string> = isRecord(home?.vestage_company) ? home.vestage_company : {};
+    const fields: Record<string, unknown> = {
+      ...(isRecord(home?.acf) ? home.acf : defaults.fields),
+      officeAddress: company.address || contact?.acf?.contact_address,
+      footer_address:company.address || contact?.acf?.contact_address || home?.acf?.footer_address,
+      footer_email:company.email || contact?.acf?.contact_email || home?.acf?.footer_email,
+      footer_second_phone:company.second_phone,
+      footer_phone:company.phone || contact?.acf?.contact_phone || home?.acf?.footer_phone,
+      footer_instagram_url:company.instagram || home?.acf?.footer_instagram_url,
+      footer_facebook_url:company.facebook || home?.acf?.footer_facebook_url,
+      footer_linkedin_url:company.linkedin || home?.acf?.footer_linkedin_url,
+      header_wordmark:company.name || home?.acf?.header_wordmark,
+    };
     // Older installations still expose the portfolio group on Home until it is reassigned.
     const estateFields = isRecord(estates?.acf) && Object.keys(estates.acf).some(name => /^(estate_|portfolio_)/.test(name))
       ? estates.acf : fields;
     return {
-      fields, estateFields,
+      fields, company, pageSeo:Object.fromEntries(pages.map(p=>[p.slug,p.acf||{}])) as Record<string,Record<string,unknown>>, estateFields: { ...estateFields, listings: estates?.vestage_listings },
       aboutFields: isRecord(about?.acf) ? about.acf : defaults.aboutFields,
       teamFields: isRecord(team?.acf) ? team.acf : defaults.teamFields,
       teamTitle: plainPostText(team?.title),
@@ -128,7 +160,6 @@ async function readSitePages(extraPage?: "about" | "contact" | "services" | "tea
       servicesTitle: plainPostText(services?.title),
       servicesIntro: pageIntroduction(services),
       servicesFields: isRecord(services?.acf) ? services.acf : defaults.servicesFields,
-      contactFields: isRecord(contact?.acf) ? contact.acf : defaults.contactFields,
       aboutTitle: plainPostText(about?.title),
       aboutIntro: pageIntroduction(about),
       portfolioPageId: typeof estates?.id === "number" ? estates.id : 0,
@@ -138,12 +169,13 @@ async function readSitePages(extraPage?: "about" | "contact" | "services" | "tea
       journalSummary: pageIntroduction(journal) || defaults.journalSummary,
     };
   } catch (error) {
+    // A failed regeneration must leave the last successful Next.js cache entry intact.
     console.error("Could not load the WordPress pages.", error);
-    return defaults;
+    throw error;
   }
 }
 
-async function readHomepageImage(id: unknown): Promise<CmsImage | null> {
+export async function readHomepageImage(id: unknown): Promise<CmsImage | null> {
   try {
     return await getImage(id);
   } catch (error) {
@@ -170,33 +202,38 @@ type JournalPost = {
   minutes: number | null;
 };
 
-type JournalTerm = { slug: string; name: string };
+type JournalTerm = { id?:number; slug: string; name: string };
 
 function journalTerms(embedded: Record<string, unknown>, taxonomy: string): JournalTerm[] {
   const terms = embedded["wp:term"];
   return Array.isArray(terms) ? terms.flat().flatMap(term =>
-    term?.taxonomy === taxonomy && text(term.slug) ? [{slug: text(term.slug), name: decodeHTML(text(term.name))}] : []
+    term?.taxonomy === taxonomy && text(term.slug) ? [{id:Number(term.id), slug: text(term.slug), name: decodeHTML(text(term.name))}] : []
   ) : [];
 }
 
-async function readJournal(limit = Infinity) {
+type JournalQuery={page?:number; search?:string; tags?:string; categories?:string; vestage_month?:string; exclude?:string};
+async function readJournal(limit:number, slug?:string, filters:JournalQuery={}) {
   const articles = [];
-  let page = 1;
+  const page = filters.page || 1;
   let pages = 1;
-  do {
+  {
     const url = new URL("/wp-json/wp/v2/posts", process.env.WORDPRESS_URL);
     url.search = new URLSearchParams({status:"publish", per_page:String(Math.min(limit, 100)), page:String(page),
       orderby:"date", order:"desc", _embed:"author,wp:term,wp:featuredmedia",
-      _fields:"id,date,link,title,excerpt,content,_links,_embedded"}).toString();
-    const response = await fetch(url, {cache:"no-store", signal:AbortSignal.timeout(10000)});
-    if (!response.ok) throw new Error("WordPress posts returned HTTP " + response.status);
-    pages = Number(response.headers.get("X-WP-TotalPages") || 1);
-    const posts = await response.json();
+      _fields:"id,date,slug,title,excerpt,content,acf,comment_status,_links,_embedded"}).toString();
+    for (const [key,val] of Object.entries(filters)) if(val) url.searchParams.set(key,String(val));
+    if (slug) url.searchParams.set("slug",slug);
+    url.searchParams.set("vestage","1");
+    const response = await cmsRead(url.pathname+url.search);
+    pages = response.pages;
+    const posts:unknown = response.body;
     if (!Array.isArray(posts)) throw new Error("Expected a WordPress post list");
     articles.push(...posts.flatMap((post: unknown) => {
       if (!isRecord(post) || typeof post.id !== "number") return [];
-      const href = buttonDestination(post.link);
-      if (!href || (isRecord(post.excerpt) && post.excerpt.protected)) return [];
+      const postSlug = text(post.slug);
+      if (!postSlug || postSlug==="hello-world" || (isRecord(post.content) && post.content.protected)) return [];
+      const href = "/blog/" + encodeURIComponent(postSlug).replace(/%25([a-f0-9]{2})/gi, "%$1");
+      if (isRecord(post.excerpt) && post.excerpt.protected) return [];
       const embedded = isRecord(post._embedded) ? post._embedded : {};
       const media = embedded["wp:featuredmedia"];
       const attachment = Array.isArray(media) ? media[0] : null;
@@ -207,20 +244,21 @@ async function readJournal(limit = Infinity) {
       const author = Array.isArray(embedded.author) ? embedded.author[0] : null;
       const body = plainPostText(post.content);
       return [{
-        id: post.id, title: plainPostText(post.title) || "Untitled article", href,
+        seo:isRecord(post.acf)?post.acf:{}, id: post.id, title: plainPostText(post.title) || "Untitled article", href,
         excerpt: plainPostText(post.excerpt), date: text(post.date).slice(0, 10), image,
-        categories, tags, category: categories[0]?.name || "", author: decodeHTML(text(author?.name)),
+        commentsOpen: post.comment_status === "open",
+        html: slug && isRecord(post.content) ? text(post.content.rendered) : "",
+        categories, tags, category: categories[0]?.name || "", author: /admin/i.test(text(author?.name)) ? "Vestage Editorial Team" : decodeHTML(text(author?.name)),
         minutes: body ? Math.ceil(body.split(/\s+/).length / 220) : null,
       }];
     }));
-    page++;
-  } while (page <= pages && articles.length < limit);
-  return articles.slice(0,limit);
+  }
+  return {articles:articles.slice(0,limit), pages};
 }
 
 async function getLatestPosts(): Promise<JournalPost[]> {
   if (!process.env.WORDPRESS_URL) return [];
-  try { return await readJournal(3); }
+  try { return (await readJournal(4)).articles.slice(0,3); }
   catch (error) {
     console.error("Could not load the WordPress journal.", error);
     return [];
@@ -291,23 +329,6 @@ const viewingQuestions = [
   },
 ];
 
-const propertyPreviews = [
-  {
-    key: "courtyard",
-    title: "The courtyard residence",
-    summary: "Shaded living spaces open onto a private planted court.",
-    image: "/homepage/courtyard-placeholder.webp",
-    alt: "Concept photograph of a limestone courtyard house with a shaded loggia",
-  },
-  {
-    key: "terraces",
-    title: "The garden terraces",
-    summary: "A row of homes set along a shared garden walk.",
-    image: "/homepage/terraces-placeholder.webp",
-    alt: "Concept photograph of terraced houses beside a landscaped footpath",
-  },
-];
-
 const servicePreviews = [
   { title: "Residential property", summary: "Compare home layouts, outdoor spaces and the neighbourhoods around them.", image: "courtyard", alt: "A residence opening onto a planted courtyard", label: "Explore estates", href: "#estates" },
   { title: "Property advisory", summary: "Bring your priorities, budget and timing into the same conversation before choosing a property.", image: "advisory", alt: "An adviser reviewing a residential site plan", label: "Our approach", href: "#approach" },
@@ -337,14 +358,17 @@ async function readBrand(fields: Record<string, unknown>) {
   };
 }
 
-export async function getSiteBrand() {
-  const { fields } = await readSitePages();
-  return readBrand(fields);
+export async function getSiteHeader() {
+  const { fields, estateFields } = await readSitePages();
+  const [brand, cards] = await Promise.all([readBrand(fields), readEstateCards(estateFields)]);
+  return siteHeader(fields, brand, cards);
 }
 
 type Availability = "available" | "sold-out" | "unspecified";
 
 function estateAvailability(selection: unknown, status: string): Availability {
+  if(selection==="selling-fast") return "available";
+  if(selection==="coming-soon") return "unspecified";
   if (selection === "available" || selection === "sold-out" || selection === "unspecified") return selection;
   const label = status.trim().toLowerCase();
   if (["sold out", "sold-out", "fully sold", "fully subscribed"].includes(label)) return "sold-out";
@@ -354,42 +378,85 @@ function estateAvailability(selection: unknown, status: string): Availability {
 
 function readEstateCards(fields: Record<string, unknown>) {
   const usedIds = new Set<string>();
-  return Promise.all(estateCatalog.map(async (preview, index) => {
-    const prefix = `estate_${index + 1}_`;
-    const title = text(fields[prefix + "title"]);
-    const requestedId = text(fields[prefix + "slug"]);
-    const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedId)
-      && !usedIds.has(requestedId) && !estateCatalog.some(other => other !== preview && other.id === requestedId);
-    const id = validId ? requestedId : preview.id;
+  // Published child pages override matching legacy slots or extend the catalogue.
+  type Listing = {
+    preview: (typeof estateCatalog)[number] | null;
+    slug: string;
+    child: Record<string, unknown> | null;
+  };
+  const entries: Listing[] = estateCatalog.map((preview, index) => ({
+    preview,
+    slug: text(fields[`estate_${index + 1}_slug`]) || preview.id,
+    child: null,
+  }));
+  for (const child of Array.isArray(fields.listings) ? fields.listings : []) {
+    if (!isRecord(child)) continue;
+    const slug = text(child.slug);
+    if(child.hidden || child.availability==="archived") {
+      const index=entries.findIndex(item=>item.slug===slug);
+      if(index>=0) entries.splice(index,1);
+      continue;
+    }
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !text(child.title)) continue;
+    const entry = entries.find(item => item.slug === slug);
+    if (entry) entry.child = child;
+    else if (!estateCatalog.some(item => item.id === slug)) {
+      entries.push({ preview: null, slug, child });
+    }
+  }
+  const published=entries.filter(({child,preview})=>child || (preview &&
+    (!process.env.WORDPRESS_URL || text(fields["estate_"+(estateCatalog.indexOf(preview)+1)+"_title"]))));
+  return Promise.all(published.map(async ({preview, child, slug}, index) => {
+    const number = preview ? estateCatalog.indexOf(preview)+1 : estateCatalog.length+published.slice(0,index+1).filter(e=>!e.preview).length;
+    const prefix = `estate_${number}_`;
+    const value = (key: string) => child?.[key] || (preview ? fields[prefix + key] : undefined);
+    const title = text(value("title"));
+    const validId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+      && !usedIds.has(slug) && !estateCatalog.some(other => other !== preview && other.id === slug);
+    const id = validId ? slug : preview?.id ?? slug;
     usedIds.add(id);
-    const usePreset = id === preview.id && (!preview.concept || !title || title === preview.title || requestedId === preview.id);
-    const status = text(fields[prefix + "status"]);
-    const choice = fields[prefix + "availability"];
+    const usePreset = !!preview && id === preview.id && (!preview.concept || !title || title === preview.title);
+    const status = child ? text(child.status) : text(value("status"));
+    const choice = child?.availability && child.availability!=="auto"
+      ? child.availability : child ? "auto" : fields[prefix+"availability"];
     const availability = usePreset && !status && (!choice || choice === "auto")
       ? preview.availability : estateAvailability(choice, status);
     const availabilityLabel = { available: "Available", "sold-out": "Sold out", unspecified: "" }[availability];
-    const detailHref = "/estate-details?id=" + id;
+    const details = usePreset && id === "everstead-estate-ii" ? eversteadContent :
+      usePreset && id === "amber-hills" ? { area: "14 hectares", tenure: "FCDA R of O", location: "Behind NAF Valley, Asokoro Extension, Abuja" } : null;
+    const detailHref = "/estates/" + id;
     return {
-      number: index + 1, id, detailHref, usePreset, concept: usePreset && Boolean(preview.concept),
+      number, id, detailHref, usePreset, concept: !child && usePreset && Boolean(preview.concept),
       availability,
-      title: title || preview.title,
-      summary: text(fields[prefix + "summary"]) || (usePreset ? preview.summary : ""),
-      image: await readHomepageImage(fields[prefix + "image"]) ?? (usePreset ? preview.cover : null),
-      status: (choice && choice !== "auto" && estateAvailability("auto", status) !== availability ? "" : status) || availabilityLabel,
-      type: text(fields[prefix + "type"]) || (usePreset ? preview.type : ""),
-      area: text(fields[prefix + "area"]),
-      tenure: text(fields[prefix + "tenure"]),
-      location: text(fields[prefix + "location"]) || (usePreset ? preview.location || "" : ""),
-      link: getLink(fields[prefix + "button_label"], fields[prefix + "button_url"], {
-        label: "View estate", href: detailHref,
-      }),
+      title: title || preview?.title || id,
+      summary: text(value("summary")) || (usePreset ? preview.summary : ""),
+      image: await readHomepageImage(value("image")) ?? (usePreset ? preview.cover : null),
+      price:text(child?.price),
+      status: choice==="selling-fast" ? "Selling fast" : choice==="coming-soon" ? "Coming soon" : (choice && choice !== "auto" && estateAvailability("auto", status) !== availability ? "" : status) || availabilityLabel,
+      type: text(value("type")) || (usePreset ? preview.type : ""),
+      area: text(value("area")) || details?.area || "",
+      tenure: text(value("tenure")) || details?.tenure || "",
+      location: text(value("location")) || details?.location || (usePreset ? preview.location || "" : ""),
+      link: { label: text(value("button_label")) || "View estate", href: buttonDestination(value("button_url"))?.replace(/^\/contact(?:#enquiry)?$/, "/contact?estate="+id+"#enquiry") || detailHref },
     };
   }));
+}
+
+function socialLinks(fields: Record<string, unknown>) {
+  const email = text(fields.footer_email) || "info@vestagelimited.com";
+  const linkedin = buttonDestination(fields.footer_linkedin_url);
+  return [
+    {label: "Instagram", href: buttonDestination(fields.footer_instagram_url) || "https://www.instagram.com/vestagelimited?evlk=MWpuOHZ3aDUwN2h3Mw=="},
+    {label: "Facebook", href: buttonDestination(fields.footer_facebook_url) || "https://www.facebook.com/share/1FLJiANgap/"},
+    {label: "Email", href: "mailto:" + email},
+    ...(linkedin ? [{label:"LinkedIn", href:linkedin}] : []),
+  ];
 }
 
 function siteHeader(fields: Record<string, unknown>, brand: Awaited<ReturnType<typeof readBrand>>, estateCards: Awaited<ReturnType<typeof readEstateCards>>) {
   return {
     ...brand,
+    socials: socialLinks(fields),
     menu: Object.fromEntries([
       ["home", "Home", "/"], ["about", "About Us", "/about"], ["portfolio", "Project Portfolio", "/estates"],
       ["blog", "Blog", "/blog"], ["contact", "Contact Us", "/contact"], ["cta", "Enquire About a Plot", "/contact#enquiry"],
@@ -400,12 +467,14 @@ function siteHeader(fields: Record<string, unknown>, brand: Awaited<ReturnType<t
     estatesMenuLabel: text(fields.menu_estates_label) || "Browse Estates",
     browseLabel: text(fields.nav_estates_label) || "Browse estates",
     estateNote: text(fields.nav_estates_note) || `${estateCards.length} estates to explore`,
-    estateLinks: estateCards.map((card, i) => ({
+    estateLinks: estateCards.map((card) => ({
       label: card.title,
       summary: card.summary,
       image: card.image?.url,
+      srcSet: card.image?.srcSet,
+      availability: card.availability,
       status: card.status,
-      href: buttonDestination(fields[`nav_estate_${i + 1}_url`]) || card.detailHref,
+      href: card.detailHref,
     })),
     services: getLink(fields.nav_services_label, fields.nav_services_url, { label: "Services", href: "/services" }),
     team: getLink(fields.nav_team_label, fields.nav_team_url, { label: "Team", href: "/team" }),
@@ -429,6 +498,8 @@ function siteHeader(fields: Record<string, unknown>, brand: Awaited<ReturnType<t
 
 function siteFooter(fields: Record<string, unknown>) {
   return {
+    address: text(fields.footer_address) || text(fields.officeAddress) || "Abuja, Nigeria",
+    socialLabel: text(fields.footer_social_label) || "Follow us",
     summary: text(fields.footer_summary) || "Residential property, estate planning and a more considered approach to finding a home.",
     estatesLabel: text(fields.footer_estates_label) || "Estates",
     companyLabel: text(fields.footer_company_label) || "Company",
@@ -437,13 +508,11 @@ function siteFooter(fields: Record<string, unknown>) {
       ["Browse estates", "/estates"], ["Journal & insights", "/blog"],
       ["Ask about a plot", "/contact#enquiry"], ["Our approach", "#approach"],
     ].map(([label, href], i) => getLink(fields[`footer_quick_${i + 1}_label`], fields[`footer_quick_${i + 1}_url`], { label, href })),
-    socials: ["Facebook", "Instagram", "LinkedIn"].flatMap(label => {
-      const href = buttonDestination(fields[`footer_${label.toLowerCase()}_url`]);
-      return href ? [{ label, href }] : [];
-    }),
-    company: text(fields.footer_company) || "Vestage Limited",
-    email: text(fields.footer_email),
+    socials: socialLinks(fields),
+    company: text(fields.header_wordmark) || text(fields.footer_company) || "Vestage Limited",
+    email: text(fields.footer_email) || "info@vestagelimited.com",
     phone: text(fields.footer_phone),
+    secondPhone: text(fields.footer_second_phone),
   };
 }
 
@@ -476,6 +545,15 @@ function readTeamMembers(fields: Record<string, unknown>) {
 }));
 }
 
+function teamSection(fields: Record<string, unknown>, members: Awaited<ReturnType<typeof readTeamMembers>>) {
+  return {
+      headline: text(fields.team_headline) || "Our team",
+      summary: text(fields.team_summary) || "Find the right person for questions about properties, estate plans and site visits.",
+      link: getLink(fields.team_button_label, fields.team_button_url, { label: "View full team", href: "/team" }),
+      members,
+    };
+}
+
 const heroSlides = [
   {
     headline: "Securing value",
@@ -494,9 +572,27 @@ const heroSlides = [
   },
 ];
 
+function acquisitionContent(fields:Record<string,unknown>){
+  return {
+      title: text(fields.acquisition_title) || "Seamless Acquisition Guaranteed.",
+      summary: text(fields.acquisition_summary) || "A transparent, fully documented procedure designed to secure your asset with absolute clarity and zero friction.",
+      label: text(fields.acquisition_label) || "Secure Your Plot",
+      href: buttonDestination(fields.acquisition_url) || "/contact#enquiry",
+      steps: [
+        ["Consultation", "Speak with our investment advisors to align your portfolio goals with our available estate options."],
+        ["Site Inspection", "Schedule a physical or comprehensive virtual tour of the estate layout and ongoing infrastructure."],
+        ["Documentation", "Review the Contract of Sale and verify the registered global title with your legal partners."],
+        ["Allocation", "Upon payment clearance, receive your physical plot allocation, Deed of Assignment, and Survey Plan."],
+      ].map(([title, summary], i) => ({
+        title: text(fields[`acquisition_${i + 1}_title`]) || title,
+        summary: text(fields[`acquisition_${i + 1}_summary`]) || summary,
+      })),
+    };
+}
+
 export async function getHomepage() {
   const [{ fields, estateFields, journalTitle, journalSummary }, posts] = await Promise.all([readSitePages(), getLatestPosts()]);
-  const [brand, slides, introImage, aboutImage, inspectionImage, properties, serviceCards, estateCards, members] = await Promise.all([
+  const [brand, slides, introImage, aboutImage, highlights, serviceCards, estateCards, members] = await Promise.all([
     readBrand(fields),
     Promise.all(heroSlides.map(async (slide, i) => {
       const prefix = `hero_slide_${i + 1}_`;
@@ -509,16 +605,18 @@ export async function getHomepage() {
     })),
     readHomepageImage(fields.intro_image),
     readHomepageImage(fields.about_feature_image),
-    readHomepageImage(fields.inspection_image),
-    Promise.all(propertyPreviews.map(async (preview, index) => {
-      const prefix = `property_${index + 1}_`;
-      const image = await readHomepageImage(fields[prefix + "image"]);
+    Promise.all([
+      ["Land acquisition", "Compare available plots by location, size and budget before choosing where to build.", "terraces", "Browse estates", "/estates"],
+      ["Property advisory", "Talk through title documents, payment schedules and the costs to plan for before you buy.", "advisory", "Talk to an adviser", "/contact#enquiry"],
+      ["Estate tours", "Walk the site with our team or arrange a virtual tour to explore the estate from home.", "inspection", "Arrange a tour", "/contact?type=inspection#enquiry"],
+    ].map(async ([title, summary, photo, label, href], i) => {
+      const key = `highlight_${i + 1}_`;
       return {
-        key: preview.key,
-        title: text(fields[prefix + "title"]) || preview.title,
-        summary: text(fields[prefix + "summary"]) || preview.summary,
-        image: image ?? { url: preview.image, alt: preview.alt, placeholder: true },
-        button: getLink(fields[prefix + "button_label"], fields[prefix + "button_url"]),
+        title: text(fields[key + "title"]) || title,
+        summary: text(fields[key + "summary"]) || summary,
+        image: await readHomepageImage(fields[key + "image"]) ?? placeholderImage(photo, title),
+        label: text(fields[key + "label"]) || label,
+        href: buttonDestination(fields[key + "url"]) || href,
       };
     })),
     readServiceCards(fields),
@@ -551,6 +649,7 @@ export async function getHomepage() {
     header: siteHeader(fields, brand, estateCards),
     hero: {
       slides,
+      interval: Math.min(60, Math.max(3, Number(fields.slider_interval_seconds) || 7)) * 1000,
       welcome: text(fields.slider_welcome) || "Welcome to",
       brand: text(fields.slider_brand) || "Vestage Limited",
       primary: getLink(fields.slider_primary_label, fields.slider_primary_url, {label:"Explore Opportunities", href:"/estates"}),
@@ -587,12 +686,6 @@ export async function getHomepage() {
         label: "Meet the team", href: "/team",
       }),
     },
-    collection: {
-      headline: text(fields.collection_headline) || "Residential collection",
-      summary: text(fields.collection_summary) ||
-        "Explore two ways of living, from a private courtyard to a shared garden.",
-      properties,
-    },
     approach: {
       headline: text(fields.approach_headline) || "What to look for in a property",
       summary:
@@ -609,6 +702,12 @@ export async function getHomepage() {
       headline: text(fields.services_headline) || "Our services",
       summary: text(fields.services_summary) || "From comparing homes to arranging a visit, find support for each stage of your search.",
       cards: serviceCards,
+      ticker: [
+        ...serviceCards.map(card => card.title),
+        ...["Land acquisition", "Estate development", "Site inspections", "Payment planning"].map(
+          (label, i) => text(fields[`services_ticker_${i + 4}`]) || label,
+        ),
+      ],
     },
     estates: {
       headline: text(fields.estates_headline) || "Our estates",
@@ -616,27 +715,9 @@ export async function getHomepage() {
       link: getLink(fields.estates_button_label, fields.estates_button_url, { label: "View full portfolio", href: "/estates" }),
       cards: estateCards,
     },
-    team: {
-      headline: text(fields.team_headline) || "Our team",
-      summary: text(fields.team_summary) || "Find the right person for questions about properties, estate plans and site visits.",
-      link: getLink(fields.team_button_label, fields.team_button_url, { label: "View full team", href: "/team" }),
-      members,
-    },
-    inspection: {
-      eyebrow: text(fields.inspection_eyebrow) || "Site inspections",
-      headline: text(fields.inspection_headline) || "Come and explore our estates.",
-      summary: text(fields.inspection_summary) ||
-        "Public enquiries and site inspections are welcome. Tell us which estate interests you and we’ll share directions and inspection times.",
-      image: inspectionImage ?? {
-        url: "/homepage/inspection-placeholder.webp",
-        alt: "Illustrative property viewing on a shaded garden terrace",
-        placeholder: true,
-      },
-      button: getLink(fields.inspection_button_label, fields.inspection_button_url, {
-        label: "Ask about inspections",
-        href: "/contact#enquiry",
-      }),
-    },
+    team: teamSection(fields, members),
+    highlights,
+    acquisition: acquisitionContent(fields),
     faq: {
       headline: text(fields.faq_headline) || "Frequently Asked Questions",
       summary: text(fields.faq_summary) ||
@@ -646,18 +727,18 @@ export async function getHomepage() {
         answer: text(fields[`faq_answer_${index + 1}`]) || item.answer,
       })),
     },
-    visit: {
-      headline: text(fields.visit_headline) || "Which estate interests you?",
-      summary: text(fields.visit_summary) || "Ask about prices, plot availability or an inspection. You’re welcome to reach out at any stage of your search.",
-      button: getLink(fields.visit_button_label, fields.visit_button_url,
-        { label: "Send an estate enquiry", href: "/contact#enquiry" }),
+    newsletter: {
+      title: text(fields.newsletter_title) || "Get estate updates",
+      summary: text(fields.newsletter_summary) || "Get news about new estates, available plots and upcoming tours in your inbox.",
+      button: text(fields.newsletter_button) || "Subscribe",
+      notice: (text(fields.newsletter_notice) !== "Newsletter sign-ups are coming soon." && text(fields.newsletter_notice)) || "Confirm your email to receive Vestage updates. Unsubscribe at any time.",
     },
     footer: siteFooter(fields),
   };
 }
 
 export async function getEstatesPortfolio() {
-  const { fields: homeFields, estateFields: fields, portfolioTitle, portfolioSummary, portfolioPageId } = await readSitePages();
+  const { company, fields: homeFields, estateFields: fields, portfolioTitle, portfolioSummary, portfolioPageId } = await readSitePages();
   const [brand, cards, cover] = await Promise.all([
     readBrand(homeFields), readEstateCards(fields), readHomepageImage(fields.portfolio_image),
   ]);
@@ -668,7 +749,7 @@ export async function getEstatesPortfolio() {
     ["Agree the next steps", "Confirm the payment schedule and handover arrangements with the estate team."],
   ];
   return {
-    cards, portfolioPageId, header: siteHeader(homeFields, brand, cards), footer: siteFooter(homeFields),
+    cards, portfolioPageId, agentPhone: text(company.phone), header: siteHeader(homeFields, brand, cards), footer: siteFooter(homeFields),
     filters: {
       all: text(fields.portfolio_filter_all_label) || "All estates",
       available: text(fields.portfolio_filter_available_label) || "Available",
@@ -681,6 +762,7 @@ export async function getEstatesPortfolio() {
     title: portfolioTitle || "Our estates",
     summary: portfolioSummary || "Compare estate locations, layouts and plot options. Open an estate profile for details, or ask our team for current prices and availability.",
     image: cover ?? placeholderImage("terraces", "Architectural concept of residences along a shared garden walk"),
+    acquisition: acquisitionContent(homeFields),
     processTitle: text(fields.portfolio_process_title) || "How to buy a plot.",
     processSummary: text(fields.portfolio_process_summary) || "Take it one step at a time with the Vestage team.",
     processLink: getLink(fields.portfolio_process_button_label, fields.portfolio_process_button_url, {
@@ -724,66 +806,124 @@ export async function getEstateDetail(id: string) {
         match => plainPostText({ rendered: match[1] })).filter(Boolean);
     } catch (error) {
       console.error("Could not load the estate detail page.", error);
+      throw error;
     }
   }
-  const [hero, plan, gallery, prototypes, banners] = await Promise.all([
+  const [hero, plan, gallery, prototypes, banners, featureIcons] = await Promise.all([
     readHomepageImage(fields.detail_hero_image), readHomepageImage(fields.detail_plan_image),
     detailImages(fields, "detail_gallery_", 12), detailImages(fields, "detail_prototype_", 6),
     detailImages(fields, "detail_banner_", 3),
+    Promise.all(Array.from({length:20},(_,i)=>readHomepageImage(fields["detail_feature_icon_"+(i+1)]))),
   ]);
-  const heroImage: EstateMedia = hero ?? preset?.heroMark ?? card.image ?? placeholderImage("terraces", "Illustrative terrace homes");
-  const coordinates = text(fields.detail_coordinates);
+  const custom = Boolean(fields.detail_custom_only);
+  const amber = !custom && id === "amber-hills";
+  const everstead = !custom && id === "everstead-estate-ii";
+  const heroImage: EstateMedia = hero ?? (amber ? amberContent.prototypes[0] : everstead ? eversteadContent.prototypes[0] : null)
+    ?? card.image ?? placeholderImage("terraces", "Illustrative terrace homes");
+  const coordinates = text(fields.detail_coordinates) || (amber ? "9.041638,7.552711" : "");
   const pair = coordinates.split(",").map(part => part.trim());
   const validCoordinates = pair.length === 2 && pair.every(part => /^-?\d+(\.\d+)?$/.test(part))
     && Math.abs(Number(pair[0])) <= 90 && Math.abs(Number(pair[1])) <= 180;
-  const features = lines(fields.detail_features);
+  const rows = lines(fields.detail_features);
+  const features = rows.map(row=>row.split("|")[0].trim());
   const sizes = lines(fields.detail_sizes);
-  const everstead = id === "everstead-estate-ii";
-  const amber = id === "amber-hills";
+
   const sold = card.availability === "sold-out";
+  const contactHref="/contact?estate="+id+"#enquiry";
+  const configured=buttonDestination(fields.detail_button_url);
+  const actionHref=configured && /^\/contact(?:[?#]|$)/.test(configured)
+    ? (()=>{const url=new URL(configured,"https://vestagelimited.com");url.searchParams.set("estate",id);return url.pathname+url.search+(url.hash||"#enquiry");})()
+    : configured;
   return {
+    contactHref,
+    brochure: Boolean(fields.detail_brochure),
+    summaryPlan:text(fields.detail_summary_plan) || text(fields.detail_payment),
+    labels: {
+      document:text(fields.detail_summary_title_label) || "Title",
+      starting:text(fields.detail_summary_price_label) || "Starting price",
+      plan:text(fields.detail_summary_plan_label) || "Payment plan",
+      brochureTrigger:text(fields.detail_brochure_trigger) || "Get brochure",
+      brochureSubmit:text(fields.detail_brochure_submit) || "Email me the brochure",
+      brochure:text(fields.detail_brochure_label) || "Brochure",
+      missing:text(fields.detail_summary_missing) || "On request",
+      price: text(fields.detail_label_price) || "Selling from",
+      availability: text(fields.detail_label_availability) || "Availability",
+      sold: text(fields.detail_label_sold) || "Sold out",
+      request: text(fields.detail_label_request) || "Price on request",
+      location: text(fields.detail_label_location) || "Location",
+      area: text(fields.detail_label_area) || "Surface Area",
+      tenure: text(fields.detail_label_tenure) || "Title Document",
+      status: text(fields.detail_label_status) || "Status",
+      call: text(fields.detail_label_call) || "Call an agent",
+      note: text(fields.detail_label_note) || "Developer’s Note / Extras",
+      watch: text(fields.detail_label_watch) || "Watch the estate tour",
+      directions: text(fields.detail_label_directions) || "Open directions",
+      concept: text(fields.detail_label_concept) || "Illustrative listing",
+      download: text(fields.detail_label_download) || "Download",
+      full: text(fields.detail_label_full) || "Full size",
+    },
+    acquisition: fields.detail_hide_process ? null : {
+      title: text(fields.detail_process_heading) || portfolio.acquisition.title,
+      summary: text(fields.detail_process_summary) || portfolio.acquisition.summary,
+      label: text(fields.detail_process_label) || portfolio.acquisition.label,
+      href: (buttonDestination(fields.detail_process_url) || portfolio.acquisition.href).replace(/^\/contact(?:#enquiry)?$/,contactHref),
+      steps: portfolio.acquisition.steps.map((step,i)=>({
+        title: text(fields[`detail_step_${i+1}_title`]) || step.title,
+        summary: text(fields[`detail_step_${i+1}_summary`]) || step.summary,
+      })),
+    },
     headings: {
-      about: text(fields.detail_about_heading) || "About " + card.title,
-      features: text(fields.detail_features_heading) || "Estate features",
-      sizes: text(fields.detail_sizes_heading) || "Plot sizes",
-      plan: text(fields.detail_plan_heading) || "Estate plans",
+      about: text(fields.detail_about_heading) || "About the Estate",
+      features: text(fields.detail_features_heading) || "Estate Features",
+      sizes: text(fields.detail_sizes_heading) || "Available Plot Sizes",
+      plan: text(fields.detail_plan_heading) || "Estate Layout",
       tour: text(fields.detail_tour_heading) || "Video tour",
-      gallery: text(fields.detail_gallery_heading) || "Photo gallery",
-      prototypes: text(fields.detail_prototypes_heading) || "Architectural prototypes",
-      banners: text(fields.detail_banners_heading) || "Social media banners",
+      gallery: text(fields.detail_gallery_heading) || "Gallery",
+      prototypes: text(fields.detail_prototypes_heading) || "Approved Prototypes",
+      banners: text(fields.detail_banners_heading) || "Social Banners",
       map: text(fields.detail_map_heading) || "Map coordinates",
     },
-    card, portfolio, heroImage, showHeroMark: !hero && Boolean(preset?.heroMark),
-    paragraphs: paragraphs.length ? paragraphs : [amber ? "Behind NAF Valley in Abuja’s Asokoro Extension, Amber Hills brings homes, shops and leisure spaces together across fourteen hectares. The estate includes gardens, a children’s playground, a gym and places of worship." : everstead ? "Behind Harmony Hills in Katampe Extension, Everstead Phase II brings residential and commercial plots together on a hillside overlooking Abuja. The community includes green spaces, a worship centre, shops, a clinic and a gym." : card.summary].filter(Boolean),
+    card, portfolio, heroImage, showHeroMark: false,
+    paragraphs: lines(fields.detail_overview).length ? lines(fields.detail_overview) : paragraphs.length ? paragraphs : [amber ? "Behind NAF Valley in Abuja’s Asokoro Extension, Amber Hills brings homes, shops and leisure spaces together across fourteen hectares. The estate includes gardens, a children’s playground, a gym and places of worship." : everstead ? "Behind Harmony Hills in Katampe Extension, Everstead Phase II brings residential and commercial plots together on a hillside overlooking Abuja. The community includes green spaces, a worship centre, shops, a clinic and a gym." : card.summary].filter(Boolean),
     note: text(fields.detail_note), price: text(fields.detail_price), priceNote: text(fields.detail_price_note),
-    payment: text(fields.detail_payment), phone: text(fields.detail_phone) || portfolio.footer.phone,
-    features: features.length ? features : amber ? amberContent.features : everstead ? eversteadContent.features : preset?.features ?? [],
-    sizes: sizes.length ? sizes : everstead ? eversteadContent.sizes : preset?.sizes ?? [], plan,
-    tour: buttonDestination(fields.detail_tour_url),
-    gallery: gallery.length ? gallery : everstead ? eversteadContent.gallery : preset?.gallery ?? [],
-    prototypes: prototypes.length ? prototypes : amber ? amberContent.prototypes : everstead ? eversteadContent.prototypes : preset?.prototypes ?? [], banners,
+    payment: text(fields.detail_payment), phone: fields.detail_hide_phone ? "" : portfolio.agentPhone || text(fields.detail_phone) || portfolio.footer.phone,
+    features: features.length || custom ? features : amber ? amberContent.features : everstead ? eversteadContent.features : preset?.features ?? [],
+    featureIcons, featureUrls: rows.map(row=>buttonDestination(row.split("|")[1])),
+    installments: sold || fields.detail_disable_installments ? "" : text(fields.detail_installments_label) || "Installment payment supported",
+    sizesEmpty: text(fields.detail_sizes_empty) || "Contact our team for current plot sizes and prices.",
+    sizes: sizes.length || !amber ? sizes : ["250 m²","400 m²","500 m²"], plan: plan ?? (amber ? {url:"/estates/amber-media/plan.webp",alt:"Amber Hills estate layout plan"} : everstead ? eversteadContent.plan : null), deposit:text(fields.detail_deposit), seo:fields,
+    tour: buttonDestination(fields.detail_tour_url) || (amber ? "https://youtube.com/shorts/RAckJ5gbLkA" : everstead ? eversteadContent.tour : null),
+    gallery: gallery.length || custom ? gallery : everstead ? eversteadContent.gallery : preset?.gallery ?? [],
+    prototypes: prototypes.length || custom ? prototypes : amber ? amberContent.prototypes : everstead ? eversteadContent.prototypes : preset?.prototypes ?? [],
+    banners: banners.length || custom ? banners : amber ? amberContent.banners : everstead ? eversteadContent.banners : [],
+    mapEmbed: validCoordinates ? "https://maps.google.com/maps?q="+encodeURIComponent(pair.join(","))+"&z=15&output=embed" : everstead ? eversteadContent.map : null,
     coordinates: validCoordinates ? pair.join(",") : null,
-    action: getLink(fields.detail_button_label, fields.detail_button_url, sold
-      ? { label: "Browse available estates", href: "/estates?availability=available#listings" }
-      : { label: "Enquire about this estate", href: "/contact#enquiry" }),
+    action: {label:text(fields.detail_button_label)||(sold?"Browse available estates":"Secure Your Plot"),
+      href:actionHref||(sold?"/estates?availability=available#listings":contactHref)},
   };
 }
 
 export async function getAboutPage() {
-  const { fields, estateFields, aboutFields: about, aboutTitle, aboutIntro } = await readSitePages("about");
-  const [brand, cards, image] = await Promise.all([
-    readBrand(fields), readEstateCards(estateFields), readHomepageImage(about.about_page_image),
+  const { fields, estateFields, aboutFields: about, aboutTitle, aboutIntro } = await readSitePages();
+  const [brand, cards, image, members] = await Promise.all([
+    readBrand(fields), readEstateCards(estateFields), readHomepageImage(about.about_page_image), readTeamMembers(fields),
   ]);
   const principles = [
     ["Start with the neighbourhood", "Walk the approach road. Listen at the gate. The journey home matters as much as the rooms inside."],
     ["Read the details", "Ask for the layout, the terms and the documents. A good viewing leaves room for questions."],
     ["Picture an ordinary day", "Notice where the morning light falls, how the kitchen opens up and where everyone would sit outside."],
   ];
+  const headline = text(about.about_page_headline) || "Land for your next chapter.";
+  const headingSize = text(about.about_page_heading_size);
   return { 
     header: siteHeader(fields, brand, cards), footer: siteFooter(fields),
+    team: teamSection(fields, members),
     label: aboutTitle || "About Vestage",
-    headline: text(about.about_page_headline) || "Land for your next chapter.",
-    intro: aboutIntro || "Vestage connects buyers and investors with residential estates in Abuja. Explore our portfolio, compare plots and get to know the land before you buy.",
+    headline,
+    headingSize: ["compact", "standard", "large"].includes(headingSize)
+      ? headingSize : headline.length > 55 ? "compact" : headline.length > 30 ? "standard" : "large",
+    descriptionSize: text(about.about_page_description_size),
+    intro: text(about.about_page_description) || aboutIntro || "Vestage connects buyers and investors with residential estates in Abuja. Explore our portfolio, compare plots and get to know the land before you buy.",
     image: image ?? {url: "/homepage/about-courtyard.webp", alt: "Architectural concept of a tree in a sunlit courtyard", placeholder: true},
     storyTitle: text(about.about_page_story_title) || "Property is personal.",
     story: text(about.about_page_story) || "A floor plan can tell you the size of a room. A visit tells you how it feels. At Vestage Limited, we bring those two perspectives together, from the first look at an estate to a walk through its streets.",
@@ -807,19 +947,21 @@ export async function getAboutPage() {
 }
 
 export async function getContactPage() {
-  const { fields, estateFields, contactFields } = await readSitePages("contact");
+  // Use the homepage navigation request independently of the contact page content.
+  const {fields,estateFields,company,pageSeo}=await readSitePages();
+  const contactFields=pageSeo.contact || {};
   const [brand, cards, image] = await Promise.all([
     readBrand(fields), readEstateCards(estateFields), readHomepageImage(contactFields.contact_image),
   ]);
   const footer = siteFooter(fields);
-  const field = (name: string, fallback = "") => text(contactFields["contact_" + name]) || fallback;
+  const field = (name: string, fallback = "") => company[name] || text(contactFields["contact_" + name]) || fallback;
   return {
-    header: siteHeader(fields, brand, cards), footer, estates: cards.map(card => card.title),
+    header: siteHeader(fields, brand, cards), footer, estates: cards.map(({id,title})=>({id,title})),
     image: image ?? { url: "/homepage/vestage-courtyard-at-dusk.webp", alt: "Concept illustration of a landscaped residence at dusk" },
     title: field("title", "Let’s find your place to call home."),
     intro: field("intro", "Ask about a plot, request a price list or come and inspect an estate. Whether you’re ready to buy or just exploring, we’d like to hear from you."),
     formTitle: field("form_title", "Ask about an estate."),
-    formIntro: field("form_intro", "Tell us which estate interests you. Ask for a brochure, check payment options or find out when you can inspect the land."),
+    formIntro: field("form_intro", "Tell us which estate interests you. Discuss payment options or find out when you can inspect the land ."),
     officeTitle: field("office_title", "Visit our office"),
     officeIntro: field("office_intro", "Arrange a time to meet our property team in person."),
     address: field("address"), branch: field("branch"), hours: field("hours"),
@@ -828,7 +970,7 @@ export async function getContactPage() {
 }
 
 export async function getServicesPage() {
-  const { fields, estateFields, servicesFields: page, servicesTitle, servicesIntro } = await readSitePages("services");
+  const { fields, estateFields, servicesFields: page, servicesTitle, servicesIntro } = await readSitePages();
   const [brand, estates, cards, image] = await Promise.all([
     readBrand(fields), readEstateCards(estateFields), readServiceCards(fields), readHomepageImage(page.services_page_image),
   ]);
@@ -845,7 +987,7 @@ export async function getServicesPage() {
 }
 
 export async function getTeamPage() {
-  const { fields, estateFields, teamTitle, teamIntro, teamFields } = await readSitePages("team");
+  const { fields, estateFields, teamTitle, teamIntro, teamFields } = await readSitePages();
   const [brand, cards, members] = await Promise.all([
     readBrand(fields), readEstateCards(estateFields), readTeamMembers(fields),
   ]);
@@ -862,11 +1004,82 @@ export async function getTeamPage() {
   };
 }
 
-export async function getBlogPage() {
-  const [site, archive] = await Promise.all([
-    readSitePages(), readJournal().catch(() => null),
+type Directory = {category: JournalTerm[]; post_tag:JournalTerm[]; months:string[]};
+// Older WordPress installations encode filtered term lists with gaps as JSON objects.
+function directoryTerms(value: unknown): JournalTerm[] {
+  if (!value || typeof value !== "object") return [];
+  return Object.values(value).flatMap(term =>
+    isRecord(term) && text(term.slug) && text(term.name)
+      ? [{ id:Number(term.id), slug:text(term.slug), name:decodeHTML(text(term.name)) }]
+      : []);
+}
+
+async function journalDirectory():Promise<Directory> {
+  const index=await readWordPress("/wp-json/vestage/v1/journal-index");
+  if(isRecord(index)){
+    return {
+      category:directoryTerms(index.category),
+      post_tag:directoryTerms(index.post_tag),
+      months:Array.isArray(index.months) ? index.months.filter(m=>typeof m==="string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(m)) : [],
+    };
+  }
+  const [category,post_tag]=await Promise.all(["categories","tags"].map(type=>readWordPress("/wp-json/wp/v2/"+type+"?hide_empty=1&per_page=100&_fields=id,name,slug")));
+  return {category:directoryTerms(category),post_tag:directoryTerms(post_tag),months:[]};
+}
+
+async function archivePage(query:URLSearchParams,page:number) {
+  if (!query.size) {
+    const [index, results] = await Promise.all([journalDirectory(), readJournal(9, undefined, {page})]);
+    return {...results,index};
+  }
+  const index = await journalDirectory();
+  const category=index.category.find(t=>t.slug===query.get("category"));
+  const tag=index.post_tag.find(t=>t.slug===query.get("tag"));
+  const month=query.get("month") || "";
+  if((query.has("category")&&!category)||(query.has("tag")&&!tag)||(month&&!index.months.includes(month)))
+    return {index,articles:[],pages:1};
+  const results=await readJournal(9,undefined,{page,search:query.get("q")?.slice(0,100),categories:category?.id?.toString(),tags:tag?.id?.toString(),vestage_month:month});
+  return {...results,index};
+}
+
+export async function getBlogPage(query:URLSearchParams,page:number) {
+  const [{site,brand,cards}, archive] = await Promise.all([
+    readSitePages().then(async site=>{
+      const [brand,cards]=await Promise.all([readBrand(site.fields),readEstateCards(site.estateFields)]);
+      return {site,brand,cards};
+    }),
+    archivePage(query,page).catch(error=>{console.error("Archive unavailable",error);return null;}),
   ]);
-  const [brand, cards] = await Promise.all([readBrand(site.fields), readEstateCards(site.estateFields)]);
   return { header: siteHeader(site.fields, brand, cards), footer: siteFooter(site.fields),
     title: site.journalTitle, summary: site.journalSummary, archive };
+}
+
+export async function getJournalArticle(slug: string) {
+  if (!slug.trim() || slug.includes("/") || slug==="hello-world") return null;
+  const [post] = (await readJournal(1, slug)).articles;
+  if (!post || decodeURIComponent(post.href.slice(6)) !== slug) return null;
+  const ids=(terms:JournalTerm[])=>terms.map(t=>t.id).filter(Boolean).join(",");
+  const related=async (filter:JournalQuery)=> (await readJournal(4,undefined,{exclude:String(post.id),...filter})).articles;
+  const [site, tagged, similar, recent, comments] = await Promise.all([
+    readSitePages(), post.tags.length?related({tags:ids(post.tags)}).catch(()=>[]):[],
+    post.categories.length?related({categories:ids(post.categories)}).catch(()=>[]):[],
+    related({}).catch(()=>[]), readComments(post.id).catch(() => null),
+  ]);
+  const [brand, cards] = await Promise.all([readBrand(site.fields), readEstateCards(site.estateFields)]);
+  return {
+    post, comments, recent: Array.from(new Map([...tagged,...similar,...recent].map(item=>[item.id,item])).values()).slice(0,3),
+    header: siteHeader(site.fields, brand, cards), footer: siteFooter(site.fields),
+    newsletter:{button:text(site.fields.newsletter_button)||"Subscribe",notice:text(site.fields.newsletter_notice)||"Confirm your email to receive estate updates."},
+  };
+}
+
+async function readComments(postId: number) {
+  const comments = await readWordPress(
+    `/wp-json/wp/v2/comments?post=${postId}&status=approve&per_page=100&orderby=date&order=desc&_fields=id,author_name,content,date`,
+  );
+  if (!Array.isArray(comments)) throw new Error("Expected WordPress comments");
+  return comments.flatMap(comment => {
+    if (!isRecord(comment) || typeof comment.id !== "number") return [];
+    return [{id:comment.id, name:decodeHTML(text(comment.author_name)), body:plainPostText(comment.content), date:text(comment.date).slice(0,10)}];
+  });
 }

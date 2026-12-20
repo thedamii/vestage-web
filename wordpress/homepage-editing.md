@@ -10,7 +10,7 @@
 
 | Home page field group | What to enter |
 | --- | --- |
-| Testimonials | Enter a heading, optional green accent line and introduction. Each of the eight slots has a display name, role, quote and optional 1–5 rating. A name and quote publish a card. The first completed card replaces all illustrative testimonials. Four or more completed cards give both rows enough entries to move. |
+| Testimonials | Enter a heading, optional green accent line and introduction. Each of the eight slots has a display name, role, quote and optional 1–5 rating. A name and quote publish a card. The first completed card replaces all illustrative testimonials. Two or more completed cards move in a single row. |
 | Figures | For each of the three columns, enter a short value, a label and a sentence describing it. The preview values count estate cards, service areas and team profiles on the homepage. |
 | Navigation and footer | Set the Browse Estates label and optional destinations for its five entries. Estate names come from **Pages → Estates → Estates — Portfolio**. Set a label and destination together for Services, Team and Blog. The Company footer column reuses the navigation links. Set the footer introduction, column headings and four Quick Links here. Enter each public social profile URL to show its icon. |
 | Existing controls | Your existing fields for the Vestage wordmark, About, collection, contact and header CTA still supply those links and labels. The footer reuses the wordmark, company name, email and phone. |
@@ -27,9 +27,9 @@ Section links can point to `#about`, `#estates`, `#services`, `#team`, `#journal
 
 1. In **Posts → Add New Post**, enter the article title and write the article in the block editor. To update an existing article, use **Posts → All Posts → Edit**.
 2. In the **Post** settings sidebar, set a **Featured image** and enter its alt text in the Media Library. Select a **Category**, choose the post **Author** and add an **Excerpt** for the homepage teaser. The category supplies the image badge, the author supplies the byline and the article body determines the estimated reading time. WordPress generates a teaser from the body when the excerpt is empty.
-3. Choose **Publish** (or **Update** for an existing post). Refresh the Vestage homepage and look immediately above the FAQ. The journal reads the three most recently published posts by publication date and skips password-protected entries. Each card opens the article's WordPress permalink. A post without a featured image uses a labeled illustrative cover. During local development, empty slots show clearly marked preview articles. Production shows published posts only.
+3. Choose **Publish** (or **Update** for an existing post). Refresh the Vestage homepage and look immediately above the FAQ. The journal reads the three most recently published posts by publication date and skips password-protected entries. Each card opens the Vestage article at `/blog/{post-slug}`. A post without a featured image uses a labeled illustrative cover. During local development, empty slots show clearly marked preview articles. Production shows published posts only.
 4. To rename the journal section, publish a WordPress **Page** with slug `journal` and give it the title you want. Subsequent changes to that page title update the section heading. Write the introduction in its first paragraph. The default heading is **Latest real estate insights**. Publishing articles only requires native WordPress Posts.
-5. To change the section badge, archive button text, archive destination or article link label, use the optional **Home — Journal labels and archive link** group on **Pages → Home**. The default archive is the CMS homepage, which currently lists posts. If you assign a different posts page in WordPress, enter its public URL here.
+5. To change the section badge, archive button text, archive destination or article link label, use the optional **Home — Journal labels and archive link** group on **Pages → Home**. The default archive is /blog. Set any previously saved archive or Blog menu destination to /blog. See [Blog publishing and taxonomy](blog-publishing.md) for the category and tag import and an example.
 
 ## Choose an About design and edit the estate dropdown
 
@@ -96,3 +96,15 @@ Every detail page uses the same Next.js template at `/estate-details?id=PUBLIC-I
 4. The default About navigation opens `/about`. If the contractor previously entered a custom About link on Home, update its destination to `/about` to use the new page.
 
 Reimport the updated About group for the three story photos, mission, vision, reasons introduction and closing contact panel. After importing, reselect your About page in Location Rules. The original button fields now control the company story button.
+
+
+## Featured services, acquisition, newsletter and footer
+
+Import `wordpress/home-features.json` once through **ACF → Tools → Import Field Groups**. The location targets Home (page 12). Open **Pages → Home** to edit these tabs.
+
+- **Featured service 1–3** controls the three slides at #collection. The other services grid and ticker keep their existing fields.
+- **Acquisition** controls the heading, introduction, button and four steps at #inspections. Confirm the guarantee and documents with the client before publishing.
+- **Newsletter** controls the heading, summary, button and availability notice at #visit. The form requests confirmation via the Vestage Groundhogg connector v2.2.0 or later. Remove any outdated availability notice.
+- **Footer** accepts a social column heading and address override. Leave the address blank to reuse Contact’s office address. The existing footer fields control social URLs, email and phone.
+- **Figures** in the original field group still controls the three counters. Numeric values animate once per mount unless reduced motion is enabled.
+- Previous overlay, residential collection, site inspection and closing CTA fields are retained in WordPress but no longer displayed here.

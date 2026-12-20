@@ -1,0 +1,71 @@
+[
+  {
+    "key": "group_vestage_estate_summary",
+    "title": "Estate summary and brochure",
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true,
+    "fields": [
+      {
+        "key": "field_vestage_detail_brochure",
+        "name": "detail_brochure",
+        "label": "Estate brochure",
+        "type": "file",
+        "instructions": "Upload a PDF for automatic email delivery. Files above 8 MB are emailed as links. Without a PDF, requests appear in Form Entries for manual follow-up.",
+        "return_format": "id",
+        "mime_types": "pdf",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_detail_summary_plan",
+        "name": "detail_summary_plan",
+        "label": "Payment plan summary",
+        "type": "text",
+        "instructions": "Optional short version for the summary. Defaults to the existing payment terms."
+      },
+      {
+        "key": "field_vestage_detail_summary_title_label",
+        "name": "detail_summary_title_label",
+        "label": "Title label",
+        "type": "text",
+        "instructions": "Default: Title"
+      },
+      {
+        "key": "field_vestage_detail_summary_price_label",
+        "name": "detail_summary_price_label",
+        "label": "Starting price label",
+        "type": "text",
+        "instructions": "Default: Starting price"
+      },
+      {
+        "key": "field_vestage_detail_summary_plan_label",
+        "name": "detail_summary_plan_label",
+        "label": "Payment plan label",
+        "type": "text",
+        "instructions": "Default: Payment plan"
+      },
+      {
+        "key": "field_vestage_detail_brochure_label",
+        "name": "detail_brochure_label",
+        "label": "Brochure label",
+        "type": "text",
+        "instructions": "Default: Brochure"
+      },
+      {
+        "key": "field_vestage_detail_summary_missing",
+        "name": "detail_summary_missing",
+        "label": "On request label",
+        "type": "text",
+        "instructions": "Default: On request"
+      }
+    ]
+  }
+]

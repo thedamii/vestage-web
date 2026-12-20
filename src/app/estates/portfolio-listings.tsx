@@ -1,14 +1,30 @@
 "use client";
+import Arrow from "@/app/arrow";
+import Link from "next/link";
 
-import { useSearchParams } from "next/navigation";
+
+import { useSyncExternalStore } from "react";
 import { EstateCard } from "../homepage-sections";
 import type { getEstatesPortfolio } from "@/lib/homepage";
 import styles from "./portfolio.module.css";
 
 const availabilityFilters = ["all", "available", "sold-out"] as const;
 
+// Render all cards in the initial HTML, then apply the URL filter after hydration.
+function subscribeToFilter(update: () => void) {
+  window.addEventListener("popstate", update);
+  window.addEventListener("vestage:availability", update);
+  return () => {
+    window.removeEventListener("popstate", update);
+    window.removeEventListener("vestage:availability", update);
+  };
+}
+
+const readFilter = () => new URLSearchParams(window.location.search).get("availability");
+const initialFilter = () => null;
+
 export default function PortfolioListings({ cards, filters }: Pick<Awaited<ReturnType<typeof getEstatesPortfolio>>, "cards" | "filters">) {
-  const query = useSearchParams().get("availability");
+  const query = useSyncExternalStore(subscribeToFilter, readFilter, initialFilter);
   const selected = availabilityFilters.find(value => value === query) ?? "all";
   const visible = selected === "all" ? cards : cards.filter(card => card.availability === selected);
   const allHref = "/estates#listings";
@@ -23,7 +39,10 @@ export default function PortfolioListings({ cards, filters }: Pick<Awaited<Retur
               onClick={event => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
                 event.preventDefault();
-                if (value !== selected) window.history.pushState(null, "", href);
+                if (value !== selected) {
+                  window.history.pushState(null, "", href);
+                  window.dispatchEvent(new Event("vestage:availability"));
+                }
               }}>{filters[value]}</a>;
           })}
         </nav>
@@ -32,7 +51,7 @@ export default function PortfolioListings({ cards, filters }: Pick<Awaited<Retur
           {visible.map(card => <EstateCard key={card.number} card={card} onPortfolio />)}
         </div> : <div className={styles.empty}>
           <p>No estates are currently listed as {selected === "sold-out" ? "sold out" : "available"}.</p>
-          <a href={allHref}>{filters.all} <span aria-hidden="true">→</span></a>
+          <Link href={allHref}>{filters.all} <span aria-hidden="true"><Arrow/></span></Link>
         </div>}
       </div>
     </section>

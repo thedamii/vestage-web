@@ -1,12 +1,13 @@
 "use client";
 
+import Arrow from "@/app/arrow";
 import { useRef, useState } from "react";
 import type { EstateMedia } from "@/lib/estate-catalog";
 import EstateImage from "../estate-image";
 import styles from "./detail.module.css";
 
-export default function MediaGrid({ images, label, captions = false, download = false, sizes = "(max-width: 640px) 86vw, (max-width: 900px) 45vw, 25vw" }: {
-  images: EstateMedia[]; label: string; captions?: boolean; download?: boolean; sizes?: string;
+export default function MediaGrid({ images, label, labels, captions = false, download = false, sizes = "(max-width: 640px) 86vw, (max-width: 900px) 45vw, 25vw" }: {
+  labels?: {download:string;full:string}; images: EstateMedia[]; label: string; captions?: boolean; download?: boolean; sizes?: string;
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -18,7 +19,7 @@ export default function MediaGrid({ images, label, captions = false, download = 
     <div className={styles.mediaGrid}>
       {images.map((image, i) => <button key={i} type="button" onClick={() => { setIndex(i); dialog.current?.showModal(); }}
         aria-label={`Enlarge ${image.alt || label + " " + (i + 1)}`}>
-        <span className={styles.mediaFrame}><EstateImage image={image} sizes={sizes} />
+        <span className={styles.mediaFrame}><EstateImage loading="eager" image={image} sizes={sizes} />
           <span className={styles.expand} aria-hidden="true">⤢</span>
         </span>
         {captions && <span className={styles.caption}>{image.alt || label + " " + (i + 1)}</span>}
@@ -38,9 +39,9 @@ export default function MediaGrid({ images, label, captions = false, download = 
         {index !== null && <img src={current.url} alt={current.alt} />}
         <div className={styles.viewerBar}>
           <span>{current.alt || label}</span>
-          <a href={current.url} target="_blank" rel="noreferrer" download={download || undefined}>{download ? "Download" : "Full size"} ↗</a>
+          <a href={current.url} target="_blank" rel="noreferrer" download={download || undefined}>{download ? labels?.download || "Download" : labels?.full || "Full size"} <Arrow diagonal/></a>
           {images.length > 1 && <><button type="button" onClick={() => step(-1)} aria-label="Previous image">←</button>
-            <button type="button" onClick={() => step(1)} aria-label="Next image">→</button></>}
+            <button type="button" onClick={() => step(1)} aria-label="Next image"><Arrow/></button></>}
         </div>
       </div>
     </dialog>

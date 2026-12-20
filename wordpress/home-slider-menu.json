@@ -4,6 +4,23 @@
     "title": "Home \u2014 Slideshow and main menu",
     "fields": [
       {
+        "key": "field_vestage_slider_interval_seconds",
+        "name": "slider_interval_seconds",
+        "label": "Seconds per slide",
+        "type": "number",
+        "min": 3,
+        "max": 60,
+        "step": 1,
+        "default_value": 7
+      },
+      {
+        "key": "field_vestage_intro_overlay_image",
+        "name": "intro_overlay_image",
+        "label": "Who we are \u2014 overlapping photo",
+        "type": "image",
+        "return_format": "id"
+      },
+      {
         "key": "field_vestage_hero_slide_1_headline",
         "name": "hero_slide_1_headline",
         "label": "Slide 1 headline",
@@ -190,6 +207,6 @@
     ],
     "active": true,
     "show_in_rest": 1,
-    "description": "Slides advance every seven seconds. Using either arrow starts a fresh seven-second interval."
+    "description": "The slideshow restarts its interval after each arrow click."
   }
 ]

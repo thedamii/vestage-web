@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vestage Limited — A case study by Michael Balogun</title>
+<meta name="description" content="How Michael Balogun built an estate catalogue, a WordPress editing workflow and a lead pipeline for Vestage Limited in Abuja.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ee;color:#0b3027;font:17px/1.57 Arial,sans-serif}
+section{padding:60px max(6vw,(100vw - 1120px)/2)}
+section:first-child{padding-top:28px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header,footer{font-size:15px;border-bottom:1px solid #bac7bd;padding-bottom:19px}
+a{color:inherit;text-underline-offset:5px}
+a:hover{text-decoration-thickness:2px}
+small,dt{font:600 12px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+h1,h2{font:normal clamp(46px,6vw,86px)/1.02 Georgia,serif;letter-spacing:-.048em;margin:20px 0}
+h2{font-size:clamp(37px,4.4vw,63px);max-width:19ch}
+h3{font-size:21px;line-height:1.22;letter-spacing:-.03em;margin:0 0 10px}
+p,dl,dd,figure{margin:0}
+p{max-width:64ch}
+.intro{margin:48px 0 36px}
+.intro p{font-size:clamp(18px,1.6vw,23px);max-width:52ch}
+img{width:100%;display:block;border-radius:10px;box-shadow:0 12px 35px #05221920}
+dl,.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+dt{color:#48665c;margin-bottom:6px}
+.dark{color:white;background:#0b2e26}
+.dark small,.dark h3{color:#f2eec0}
+.dark .row>p{max-width:43ch}
+.screens{display:grid;grid-template-columns:3.46fr 1fr;gap:4%;align-items:center;margin:36px 0}
+.screens img:last-child{border:5px solid #051c17;border-radius:22px}
+.cols p{font-size:16px}
+.dark p{color:#e1ece5}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;margin:36px 0}
+.flow p+p{margin-top:14px}
+.plugins{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+article{border-top:1px solid #95ada3;padding-top:17px}
+article p{font-size:16px}
+footer{border-top:1px solid #bac7bd;border-bottom:none;margin-top:44px;padding:22px 0 0}
+@media screen and (max-width:760px){
+section{padding:40px 6vw}.row{display:block}.cols,dl,.flow,.plugins{grid-template-columns:1fr;gap:22px}
+.screens{grid-template-columns:1fr;gap:24px}.screens img:last-child{width:58%;margin:auto}header,footer{font-size:13px;gap:10px;flex-wrap:wrap}
+}
+@page{size:A4;margin:0}
+@media print{
+body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:15px}
+section{padding:14mm;min-height:297mm;break-after:page}
+section:last-child{break-after:auto}
+h1{font-size:66px}h2{font-size:43px}.intro{margin:40px 0}.intro p{font-size:20px}
+.cols p,article p{font-size:14px}h3{font-size:18px}.dark .row{display:block}.dark .row>p{max-width:64ch}
+.flow{display:block;margin:22px 0}.flow img{width:63%;margin:auto auto 20px}.flow p{max-width:100%}
+.plugins{gap:18px 32px}footer{margin-top:24px}
+}
+</style>
+</head>
+<body>
+<main>
+<section>
+<header><strong>Michael Balogun</strong><small>Selected work &nbsp; / &nbsp; Real estate</small><a href="https://preview.vestagelimited.com/">Visit project preview ↗</a></header>
+<div class="intro"><small>Abuja, Nigeria &nbsp; · &nbsp; Web design &amp; development</small>
+<h1>Vestage Limited</h1>
+<p>How I connected an estate catalogue to a sales team, from a buyer’s first look at a plot to the enquiry that lands in WordPress.</p></div>
+<img src="images/home.jpg" alt="Vestage homepage with the Securing Value headline and two calls to action over a modern duplex">
+<dl><div><dt>My role</dt><dd>Interface design, full-stack development and CRM integration</dd></div><div><dt>Frontend</dt><dd>Next.js, React and TypeScript</dd></div><div><dt>Content &amp; sales</dt><dd>WordPress, ACF, PHP and Groundhogg</dd></div></dl>
+</section>
+<section class="dark">
+<small>01 &nbsp; / &nbsp; The buyer experience</small>
+<div class="row"><h2>Which plots can I still buy?</h2><p>Vestage wanted to invite the public to inspect its estates. A buyer browsing on a phone needed to see what was available, compare locations and ask about a specific plot without starting over.</p></div>
+<div class="screens">
+<img src="images/estate.jpg" alt="Amber Hills estate page showing its location, availability, introductory text and pricing panel">
+<img src="images/mobile2.jpg" alt="Mobile estate catalogue showing availability filters and an Amber Hills listing">
+</div>
+<div class="cols">
+<div><h3>Find an estate</h3><p>I put availability filters above the listings and paired each colour with a written status. Buyers can narrow the catalogue before opening an estate.</p></div>
+<div><h3>Compare the details</h3><p>One reusable estate template brings plot sizes, payment terms, building prototypes and location together. The sales panel keeps the next step close to the details.</p></div>
+<div><h3>Keep the context</h3><p>When a price is available on request, the link opens the enquiry form with the estate already selected. An inspection link can also preselect the visit type.</p></div>
+</div>
+</section>
+<section>
+<small>02 &nbsp; / &nbsp; Behind the interface</small>
+<h2>One listing, two teams.</h2>
+<div class="flow">
+<img src="images/contact.jpg" alt="Vestage enquiry form with contact information, enquiry type and an estate selector">
+<div><p>The marketing team needed to publish estates independently. The sales team needed to know which property each visitor had in mind.</p>
+<p>I used WordPress as a headless CMS. Next.js reads published content through the REST API and handles the public forms. WordPress saves each enquiry before synchronising it with Groundhogg, so a CRM outage leaves a record the team can retry.</p></div>
+</div>
+<div class="plugins">
+<article><h3>Estates Manager</h3><p>Editors add an estate as a child page. Its details feed the listing card and property page, with optional overrides for a shorter summary or a different cover image.</p></article>
+<article><h3>CMS Manager</h3><p>I grouped existing ACF controls into numbered sections that follow the page layout. Editors can expand the area they want while keeping the existing field keys and saved content.</p></article>
+<article><h3>Campaign Enquiries</h3><p>Marketing can reuse a landing page for another promotion, change the imagery and offer, and identify the campaign behind each new submission.</p></article>
+<article><h3>Contact for Groundhogg</h3><p>Staff can search entries, export a CSV and retry failed CRM syncs. Reports group enquiries by estate, source and campaign, giving the team a way to compare interest.</p></article>
+</div>
+<footer><a href="https://www.linkedin.com/in/thedamii/">Michael Balogun · LinkedIn ↗</a><a href="https://preview.vestagelimited.com/estates">Explore the estate catalogue ↗</a></footer>
+</section>
+</main>
+</body></html>

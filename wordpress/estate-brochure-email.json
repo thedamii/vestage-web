@@ -1,0 +1,33 @@
+[
+  {
+    "key": "group_vestage_brochure_email",
+    "title": "Brochure email form",
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "show_in_rest": 1,
+    "active": true,
+    "fields": [
+      {
+        "name": "detail_brochure_trigger",
+        "key": "field_vestage_detail_brochure_trigger",
+        "type": "text",
+        "label": "Brochure button",
+        "instructions": "Default: Get brochure"
+      },
+      {
+        "name": "detail_brochure_submit",
+        "key": "field_vestage_detail_brochure_submit",
+        "type": "text",
+        "label": "Send button",
+        "instructions": "Default: Email me the brochure"
+      }
+    ]
+  }
+]

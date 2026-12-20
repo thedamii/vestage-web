@@ -1,0 +1,471 @@
+[
+  {
+    "key": "group_vestage_home_about_estate_menu",
+    "title": "Home — About options and estate menu",
+    "fields": [
+      {
+        "key": "field_vestage_about_display",
+        "name": "about_display",
+        "label": "About section display",
+        "type": "select",
+        "required": 0,
+        "choices": {
+          "both": "Both designs, original first",
+          "original": "Who we are only",
+          "feature": "Animated About only"
+        },
+        "default_value": "both",
+        "return_format": "value",
+        "instructions": "Choose both to compare the two designs on the homepage."
+      },
+      {
+        "key": "field_vestage_about_feature_eyebrow",
+        "name": "about_feature_eyebrow",
+        "label": "Section label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_about_feature_title",
+        "name": "about_feature_title",
+        "label": "Heading",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_about_feature_accent",
+        "name": "about_feature_accent",
+        "label": "Heading — italic line",
+        "type": "text",
+        "required": 0,
+        "instructions": "Optional second line, shown in cream."
+      },
+      {
+        "key": "field_vestage_about_feature_summary",
+        "name": "about_feature_summary",
+        "label": "About copy",
+        "type": "textarea",
+        "required": 0,
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_about_feature_image",
+        "name": "about_feature_image",
+        "label": "Courtyard photograph",
+        "type": "image",
+        "required": 0,
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all",
+        "instructions": "Use a central subject for the arched crop. Set the alt text in the Media Library."
+      },
+      {
+        "key": "field_vestage_about_feature_button_label",
+        "name": "about_feature_button_label",
+        "label": "About link label",
+        "type": "text",
+        "required": 0
+      },
+      {
+        "key": "field_vestage_about_feature_button_url",
+        "name": "about_feature_button_url",
+        "label": "About link destination",
+        "type": "text",
+        "required": 0,
+        "instructions": "Use an anchor such as #team, a site path, or an HTTPS URL. Set the label and destination together."
+      },
+      {
+        "key": "field_vestage_nav_estates_note",
+        "name": "nav_estates_note",
+        "label": "Browse estates — footer note",
+        "type": "text",
+        "required": 0,
+        "instructions": "Leave empty to display the number of estates. This line appears beside the portfolio link."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_vestage_home_features",
+    "title": "Home — Featured services, acquisition, newsletter and footer",
+    "fields": [
+      {
+        "key": "field_vestage_highlight_1_tab",
+        "name": "",
+        "label": "Featured service 1",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_highlight_1_title",
+        "name": "highlight_1_title",
+        "label": "Service title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_highlight_1_summary",
+        "name": "highlight_1_summary",
+        "label": "Service description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_highlight_1_image",
+        "name": "highlight_1_image",
+        "label": "Slide photograph",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_highlight_1_label",
+        "name": "highlight_1_label",
+        "label": "Button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_highlight_1_url",
+        "name": "highlight_1_url",
+        "label": "Button destination",
+        "type": "text",
+        "instructions": "Enter a site path beginning with /, a #section or an HTTPS link."
+      },
+      {
+        "key": "field_vestage_highlight_2_tab",
+        "name": "",
+        "label": "Featured service 2",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_highlight_2_title",
+        "name": "highlight_2_title",
+        "label": "Service title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_highlight_2_summary",
+        "name": "highlight_2_summary",
+        "label": "Service description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_highlight_2_image",
+        "name": "highlight_2_image",
+        "label": "Slide photograph",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_highlight_2_label",
+        "name": "highlight_2_label",
+        "label": "Button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_highlight_2_url",
+        "name": "highlight_2_url",
+        "label": "Button destination",
+        "type": "text",
+        "instructions": "Enter a site path beginning with /, a #section or an HTTPS link."
+      },
+      {
+        "key": "field_vestage_highlight_3_tab",
+        "name": "",
+        "label": "Featured service 3",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_highlight_3_title",
+        "name": "highlight_3_title",
+        "label": "Service title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_highlight_3_summary",
+        "name": "highlight_3_summary",
+        "label": "Service description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_highlight_3_image",
+        "name": "highlight_3_image",
+        "label": "Slide photograph",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium",
+        "library": "all"
+      },
+      {
+        "key": "field_vestage_highlight_3_label",
+        "name": "highlight_3_label",
+        "label": "Button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_highlight_3_url",
+        "name": "highlight_3_url",
+        "label": "Button destination",
+        "type": "text",
+        "instructions": "Enter a site path beginning with /, a #section or an HTTPS link."
+      },
+      {
+        "key": "field_vestage_acquisition_tab",
+        "name": "",
+        "label": "Acquisition",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_acquisition_title",
+        "name": "acquisition_title",
+        "label": "Heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_acquisition_summary",
+        "name": "acquisition_summary",
+        "label": "Introduction",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_acquisition_label",
+        "name": "acquisition_label",
+        "label": "Button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_acquisition_url",
+        "name": "acquisition_url",
+        "label": "Button destination",
+        "type": "text",
+        "instructions": "Enter a site path beginning with /, a #section or an HTTPS link."
+      },
+      {
+        "key": "field_vestage_acquisition_1_title",
+        "name": "acquisition_1_title",
+        "label": "Step 1 title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_acquisition_1_summary",
+        "name": "acquisition_1_summary",
+        "label": "Step 1 description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_acquisition_2_title",
+        "name": "acquisition_2_title",
+        "label": "Step 2 title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_acquisition_2_summary",
+        "name": "acquisition_2_summary",
+        "label": "Step 2 description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_acquisition_3_title",
+        "name": "acquisition_3_title",
+        "label": "Step 3 title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_acquisition_3_summary",
+        "name": "acquisition_3_summary",
+        "label": "Step 3 description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_acquisition_4_title",
+        "name": "acquisition_4_title",
+        "label": "Step 4 title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_acquisition_4_summary",
+        "name": "acquisition_4_summary",
+        "label": "Step 4 description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_newsletter_tab",
+        "name": "",
+        "label": "Newsletter",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_newsletter_title",
+        "name": "newsletter_title",
+        "label": "Newsletter heading",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_newsletter_summary",
+        "name": "newsletter_summary",
+        "label": "Description",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_newsletter_button",
+        "name": "newsletter_button",
+        "label": "Button label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_newsletter_notice",
+        "name": "newsletter_notice",
+        "label": "Signup notice",
+        "type": "text",
+        "instructions": "Shown below the newsletter signup form. Leave blank for the default confirmation and unsubscribe notice."
+      },
+      {
+        "key": "field_vestage_footer_update_tab",
+        "name": "",
+        "label": "Footer",
+        "type": "tab",
+        "placement": "top"
+      },
+      {
+        "key": "field_vestage_footer_address",
+        "name": "footer_address",
+        "label": "Office address",
+        "type": "textarea",
+        "rows": 3,
+        "new_lines": "",
+        "instructions": "Leave blank to use the Contact page office address."
+      },
+      {
+        "key": "field_vestage_footer_social_label",
+        "name": "footer_social_label",
+        "label": "Social links heading",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_vestage_services_ticker",
+    "title": "Home — Services ticker",
+    "fields": [
+      {
+        "key": "field_vestage_services_ticker_4",
+        "name": "services_ticker_4",
+        "label": "Ticker phrase 4",
+        "type": "text",
+        "placeholder": "Land acquisition"
+      },
+      {
+        "key": "field_vestage_services_ticker_5",
+        "name": "services_ticker_5",
+        "label": "Ticker phrase 5",
+        "type": "text",
+        "placeholder": "Estate development"
+      },
+      {
+        "key": "field_vestage_services_ticker_6",
+        "name": "services_ticker_6",
+        "label": "Ticker phrase 6",
+        "type": "text",
+        "placeholder": "Site inspections"
+      },
+      {
+        "key": "field_vestage_services_ticker_7",
+        "name": "services_ticker_7",
+        "label": "Ticker phrase 7",
+        "type": "text",
+        "placeholder": "Payment planning"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_vestage_home_extra_controls",
+    "title": "Home — Hero timing and fifth estate link",
+    "fields": [
+      {
+        "key": "field_vestage_controls_slider_interval_seconds",
+        "name": "slider_interval_seconds",
+        "label": "Hero — Seconds per slide",
+        "type": "number",
+        "min": 3,
+        "max": 60,
+        "step": 1,
+        "default_value": 7
+      },
+      {
+        "key": "field_vestage_controls_nav_estate_5_url",
+        "label": "Estate 5 — Menu destination",
+        "name": "nav_estate_5_url",
+        "type": "text",
+        "required": 0,
+        "instructions": "Leave blank for the automatic estate detail URL. To override, enter a site path or an HTTPS URL."
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

@@ -1,0 +1,211 @@
+[
+  {
+    "key": "group_vestage_promo",
+    "title": "Promo landing sections",
+    "fields": [
+      {
+        "key": "field_vestage_campaign_hero_button",
+        "label": "Hero button",
+        "name": "campaign_hero_button",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_hero_url",
+        "label": "Hero destination (blank for form)",
+        "name": "campaign_hero_url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_estate_label",
+        "label": "Estate link label",
+        "name": "campaign_estate_label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_estate_url",
+        "label": "Estate link override",
+        "name": "campaign_estate_url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_summary",
+        "label": "Promo introduction",
+        "name": "campaign_summary",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_campaign_section_1_eyebrow",
+        "label": "Section 1 · Eyebrow",
+        "name": "campaign_section_1_eyebrow",
+        "type": "text",
+        "default_value": "Location"
+      },
+      {
+        "key": "field_vestage_campaign_section_1_title",
+        "label": "Section 1 · Heading",
+        "name": "campaign_section_1_title",
+        "type": "text",
+        "default_value": "Explore the neighbourhood"
+      },
+      {
+        "key": "field_vestage_campaign_section_1_copy",
+        "label": "Section 1 · Description",
+        "name": "campaign_section_1_copy",
+        "type": "textarea",
+        "default_value": "Ask about nearby landmarks, access roads and the plots you can visit."
+      },
+      {
+        "key": "field_vestage_campaign_section_1_image",
+        "label": "Section 1 · Photo",
+        "name": "campaign_section_1_image",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium"
+      },
+      {
+        "key": "field_vestage_campaign_section_1_button",
+        "label": "Section 1 · CTA label",
+        "name": "campaign_section_1_button",
+        "type": "text",
+        "default_value": "Plan your visit"
+      },
+      {
+        "key": "field_vestage_campaign_section_1_url",
+        "label": "Section 1 · CTA destination",
+        "name": "campaign_section_1_url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_section_2_eyebrow",
+        "label": "Section 2 · Eyebrow",
+        "name": "campaign_section_2_eyebrow",
+        "type": "text",
+        "default_value": "Ownership"
+      },
+      {
+        "key": "field_vestage_campaign_section_2_title",
+        "label": "Section 2 · Heading",
+        "name": "campaign_section_2_title",
+        "type": "text",
+        "default_value": "Understand the offer"
+      },
+      {
+        "key": "field_vestage_campaign_section_2_copy",
+        "label": "Section 2 · Description",
+        "name": "campaign_section_2_copy",
+        "type": "textarea",
+        "default_value": "Request the price list, payment schedule and documentation for the plot you’re considering."
+      },
+      {
+        "key": "field_vestage_campaign_section_2_image",
+        "label": "Section 2 · Photo",
+        "name": "campaign_section_2_image",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium"
+      },
+      {
+        "key": "field_vestage_campaign_section_2_button",
+        "label": "Section 2 · CTA label",
+        "name": "campaign_section_2_button",
+        "type": "text",
+        "default_value": "Request details"
+      },
+      {
+        "key": "field_vestage_campaign_section_2_url",
+        "label": "Section 2 · CTA destination",
+        "name": "campaign_section_2_url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_section_3_eyebrow",
+        "label": "Section 3 · Eyebrow",
+        "name": "campaign_section_3_eyebrow",
+        "type": "text",
+        "default_value": "Site inspection"
+      },
+      {
+        "key": "field_vestage_campaign_section_3_title",
+        "label": "Section 3 · Heading",
+        "name": "campaign_section_3_title",
+        "type": "text",
+        "default_value": "Walk the site with us"
+      },
+      {
+        "key": "field_vestage_campaign_section_3_copy",
+        "label": "Section 3 · Description",
+        "name": "campaign_section_3_copy",
+        "type": "textarea",
+        "default_value": "Tell us when you’d like to visit. Our team will get in touch to confirm a time."
+      },
+      {
+        "key": "field_vestage_campaign_section_3_image",
+        "label": "Section 3 · Photo",
+        "name": "campaign_section_3_image",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium"
+      },
+      {
+        "key": "field_vestage_campaign_section_3_button",
+        "label": "Section 3 · CTA label",
+        "name": "campaign_section_3_button",
+        "type": "text",
+        "default_value": "Arrange an inspection"
+      },
+      {
+        "key": "field_vestage_campaign_section_3_url",
+        "label": "Section 3 · CTA destination",
+        "name": "campaign_section_3_url",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_name_label",
+        "label": "Name text",
+        "name": "campaign_name_label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_phone_label",
+        "label": "Phone text",
+        "name": "campaign_phone_label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_email_label",
+        "label": "Email text",
+        "name": "campaign_email_label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_message_label",
+        "label": "Message text",
+        "name": "campaign_message_label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_notice_label",
+        "label": "Notice text",
+        "name": "campaign_notice_label",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_campaign_success_label",
+        "label": "Success text",
+        "name": "campaign_success_label",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "campaign"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

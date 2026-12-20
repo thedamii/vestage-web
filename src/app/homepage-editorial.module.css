@@ -64,17 +64,6 @@
 }
 .reviewsIntro h2 em { display: block; color: var(--green); font-style: normal; }
 .reviewsIntro h2 + p { max-width: 55ch; color: var(--muted); font-size: .98rem; line-height: 1.65; }
-.pause {
-  display: inline-flex;
-  gap: .45rem;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-top: .35rem;
-  color: var(--muted);
-  font-size: .75rem;
-  cursor: pointer;
-}
-.pause input { accent-color: var(--green); }
 .lane {
   overflow: hidden;
   padding-block: .65rem 1.2rem;
@@ -83,9 +72,9 @@
 .track, .reviewSet { display: flex; width: max-content; }
 .reviewSet { min-width: 100vw; padding-right: var(--review-gap); gap: var(--review-gap); }
 .lane[data-moving="true"] .track { animation: reviewsRoll 55s linear infinite; }
-.lane[data-moving="true"]:last-child .track { animation-direction: reverse; }
+
 @keyframes reviewsRoll { to { transform: translateX(-50%); } }
-.testimonials:has(.lane:hover, .pause input:checked) .track { animation-play-state: paused; }
+.testimonials:has(.lane:hover) .track { animation-play-state: paused; }
 .review {
   flex: 1 0 clamp(18rem, 24vw, 26.25rem);
   width: clamp(18rem, 24vw, 26.25rem);
@@ -206,7 +195,7 @@
 }
 
 .footer { border-top: 1px solid var(--line); background: #fff; }
-.footerGrid { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(3rem, 5.6vw, 5.5rem); }
+.footerGrid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr) .95fr; gap: clamp(1rem, 2.6vw, 2.5rem); padding-block: clamp(3rem, 5.6vw, 5.5rem); }
 .brand { display: inline-flex; }
 .brand img { width: 7rem; height: 5.6rem; object-fit: contain; object-position: left center; }
 .footerGrid p, .footerGrid address { max-width: 32ch; margin-top: 1rem; font-size: 0.9125rem; line-height: 1.65; color: var(--muted); }
@@ -216,11 +205,11 @@
 .footer a:hover { color: var(--green); text-decoration: underline; text-underline-offset: .2em; }
 .legal { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
 .legal small { font-size: .75rem; }
-.legal > div { display: flex; gap: .6rem; }
-.legal a { display: grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; }
-.legal svg { width: 1.1rem; height: 1.1rem; }
+.footerSocial a { color:var(--muted); }
+.footerSocial > div { justify-content:flex-start; flex-wrap:wrap; gap:.2rem; margin-left:-.65rem; }
+.footerSocial svg { width:1.15rem; height:1.15rem; }
 
-@media (max-width: 800px) {
+@media (max-width: 960px) {
   .footerGrid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 650px) {
@@ -234,7 +223,7 @@
   .footerGrid > div { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pause, .reviewSet[aria-hidden="true"] { display: none; }
+  .reviewSet[aria-hidden="true"] { display: none; }
   .lane { mask-image: none; padding-inline: var(--gutter); }
   .lane[data-moving="true"] .track { animation: none; }
   .lane .track, .lane .reviewSet { width: 100%; min-width: 0; }

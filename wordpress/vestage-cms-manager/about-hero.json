@@ -1,0 +1,55 @@
+[
+  {
+    "key": "group_vestage_about_hero_controls",
+    "title": "About — Hero text and sizes",
+    "fields": [
+      {
+        "key": "field_vestage_about_page_description",
+        "name": "about_page_description",
+        "label": "Hero description",
+        "type": "textarea",
+        "instructions": "Text below the large heading. Leave blank to use the first page paragraph or excerpt.",
+        "rows": 4,
+        "new_lines": ""
+      },
+      {
+        "key": "field_vestage_about_page_heading_size",
+        "name": "about_page_heading_size",
+        "label": "Hero heading size",
+        "type": "select",
+        "instructions": "Automatic uses a smaller size for longer headlines. Choose Compact to force a smaller heading.",
+        "choices": {
+          "auto": "Automatic",
+          "compact": "Compact",
+          "standard": "Standard",
+          "large": "Large"
+        },
+        "default_value": "auto",
+        "return_format": "value",
+        "wrapper": {
+          "width": "50"
+        }
+      },
+      {
+        "key": "field_vestage_about_page_description_size",
+        "name": "about_page_description_size",
+        "label": "Hero description size",
+        "type": "select",
+        "instructions": "Adjust the paragraph independently of the headline.",
+        "choices": {
+          "compact": "Compact",
+          "standard": "Standard",
+          "large": "Large"
+        },
+        "default_value": "standard",
+        "return_format": "value",
+        "wrapper": {
+          "width": "50"
+        }
+      }
+    ],
+    "location": [],
+    "show_in_rest": 1,
+    "active": true
+  }
+]

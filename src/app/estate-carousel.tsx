@@ -1,5 +1,6 @@
 "use client";
 
+import Arrow from "@/app/arrow";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import styles from "./homepage-sections.module.css";
 
@@ -76,7 +77,7 @@ export default function EstateCarousel({ heading, link, children }: {
         <div className={styles.controls}>
           {link}
           <button type="button" aria-label="Previous estate" aria-controls="estate-cards" disabled={edges.start} onClick={() => move(-1)}>←</button>
-          <button type="button" aria-label="Next estate" aria-controls="estate-cards" disabled={edges.end} onClick={() => move(1)}>→</button>
+          <button type="button" aria-label="Next estate" aria-controls="estate-cards" disabled={edges.end} onClick={() => move(1)}><Arrow/></button>
         </div>
       </div>
       <div ref={railRef} id="estate-cards" className={styles.estateRail} tabIndex={0} role="region" aria-labelledby="estates-heading"

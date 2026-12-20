@@ -1,0 +1,15 @@
+If someone clicks “Price on request” on an estate page, why ask them to select the estate again?
+
+That small detail shaped how I built the website for Vestage Limited, a real estate company in Abuja.
+
+I wanted the enquiry to carry the buyer’s context all the way to the sales team. The estate is preselected in the form. WordPress stores the submission, then syncs it with Groundhogg. If the CRM connection fails, the team can retry without asking the buyer to fill out the form again.
+
+I built the frontend with Next.js and TypeScript and used WordPress as a headless CMS. I also developed four custom plugins to manage estates, organise the editor, track campaign enquiries and connect the sales workflow.
+
+One of my favourite parts was designing the editor. The sections follow the order of the public page, so the people updating the website can find what they need by thinking about what their visitors see.
+
+I’ve shared a few screens and technical decisions in the attached case study.
+
+Explore the project preview at https://preview.vestagelimited.com/
+
+#NextJS #WordPress #WebDevelopment #PropTech

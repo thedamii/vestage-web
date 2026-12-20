@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:wp="http://wordpress.org/export/1.2/" version="2.0">
+  <channel>
+    <title>Vestage journal taxonomy</title>
+    <link>https://cms.vestagelimited.com</link>
+    <description>Blog categories and tags</description>
+    <wp:wxr_version>1.2</wp:wxr_version>
+    <wp:base_site_url>https://cms.vestagelimited.com</wp:base_site_url>
+    <wp:base_blog_url>https://cms.vestagelimited.com</wp:base_blog_url>
+    <wp:category>
+      <wp:term_id>1</wp:term_id>
+      <wp:category_nicename>buyer-title-guides</wp:category_nicename>
+      <wp:cat_name>Buyer &amp; Title Guides</wp:cat_name>
+    </wp:category>
+    <wp:category>
+      <wp:term_id>2</wp:term_id>
+      <wp:category_nicename>market-insights</wp:category_nicename>
+      <wp:cat_name>Market Insights</wp:cat_name>
+    </wp:category>
+    <wp:category>
+      <wp:term_id>3</wp:term_id>
+      <wp:category_nicename>estate-development-advisory</wp:category_nicename>
+      <wp:cat_name>Estate &amp; Development Advisory</wp:cat_name>
+    </wp:category>
+    <wp:category>
+      <wp:term_id>4</wp:term_id>
+      <wp:category_nicename>estate-updates</wp:category_nicename>
+      <wp:cat_name>Estate Updates</wp:cat_name>
+    </wp:category>
+    <wp:tag>
+      <wp:term_id>5</wp:term_id>
+      <wp:tag_slug>amber-hills</wp:tag_slug>
+      <wp:tag_name>Amber Hills</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>6</wp:term_id>
+      <wp:tag_slug>everstead-estate-ii</wp:tag_slug>
+      <wp:tag_name>Everstead Estate II</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>7</wp:term_id>
+      <wp:tag_slug>abuja</wp:tag_slug>
+      <wp:tag_name>Abuja</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>8</wp:term_id>
+      <wp:tag_slug>asokoro-extension</wp:tag_slug>
+      <wp:tag_name>Asokoro Extension</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>9</wp:term_id>
+      <wp:tag_slug>katampe-extension</wp:tag_slug>
+      <wp:tag_name>Katampe Extension</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>10</wp:term_id>
+      <wp:tag_slug>land-titles</wp:tag_slug>
+      <wp:tag_name>Land Titles</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>11</wp:term_id>
+      <wp:tag_slug>plot-sizes</wp:tag_slug>
+      <wp:tag_name>Plot Sizes</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>12</wp:term_id>
+      <wp:tag_slug>site-inspections</wp:tag_slug>
+      <wp:tag_name>Site Inspections</wp:tag_name>
+    </wp:tag>
+    <wp:tag>
+      <wp:term_id>13</wp:term_id>
+      <wp:tag_slug>payment-plans</wp:tag_slug>
+      <wp:tag_name>Payment Plans</wp:tag_name>
+    </wp:tag>
+  </channel>
+</rss>

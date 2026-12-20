@@ -16,7 +16,7 @@ export async function submitEnquiry(slug: string, data: FormData) {
       const response = await fetch(new URL("/wp-json/vestage/v1/enquiries", base), {
         method: "POST", cache: "no-store", redirect: "error", signal: AbortSignal.timeout(12000),
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-        body: JSON.stringify({ slug, name, email, phone, message, requestId }),
+        body: JSON.stringify({ slug, name, email, phone, message, requestId, attribution:value("attribution").slice(0,3000) }),
       });
       if (response.ok && (await response.json()).saved === true) {
         return { ok: true, message: "Thank you. Vestage has received your enquiry." };

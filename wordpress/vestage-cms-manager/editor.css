@@ -1,0 +1,15 @@
+.postbox.vestage-empty {display:none!important}
+.vestage-panel {padding:16px;background:#f6f8f7;color:#0b2e26}
+.vestage-panel details {background:white;border:1px solid #dce4e1;border-radius:8px;margin-top:10px}
+.vestage-panel summary {cursor:pointer;padding:14px 16px;font-size:14px;font-weight:600}
+.vestage-panel summary span {margin:0 12px 0 6px;font:500 12px monospace;color:#477265}
+.vestage-panel summary:focus-visible {outline:2px solid #0b2e26}
+.vestage-panel details[open]>summary {background:#0b2e26;color:white;border-radius:7px 7px 0 0}
+.vestage-panel details[open]>summary span {color:#f2eec0}
+.vestage-panel details>p {padding:12px 16px;background:#f3f7f5;margin:0}
+.vestage-panel .vestage-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));container-type:inline-size}
+.vestage-panel .vestage-grid>.acf-field {grid-column:1/-1;width:auto!important;min-width:0}
+@container (min-width:560px) {
+  .vestage-panel .vestage-grid>.vestage-half {grid-column:auto}
+}
+.vestage-caption {display:block;color:#486459;font-size:12px}

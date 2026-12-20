@@ -1,0 +1,300 @@
+[
+  {
+    "key": "group_vestage_amenities",
+    "title": "Plot options and feature icons",
+    "active": true,
+    "show_in_rest": 1,
+    "location": [
+      [
+        {
+          "param": "page_parent",
+          "operator": "==",
+          "value": "315"
+        }
+      ]
+    ],
+    "fields": [
+      {
+        "key": "field_vestage_detail_disable_installments",
+        "name": "detail_disable_installments",
+        "label": "Hide installment badge",
+        "type": "true_false",
+        "instructions": "Turn this on when installments are not offered. Sold listings hide it automatically."
+      },
+      {
+        "key": "field_vestage_detail_installments_label",
+        "name": "detail_installments_label",
+        "label": "Installment badge",
+        "type": "text",
+        "instructions": "Default: Installment payment supported"
+      },
+      {
+        "key": "field_vestage_detail_sizes_empty",
+        "name": "detail_sizes_empty",
+        "label": "Missing plot sizes message",
+        "type": "text",
+        "instructions": "Shown when no sizes are provided."
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_1",
+        "name": "detail_feature_icon_1",
+        "label": "Feature 1 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 1.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_2",
+        "name": "detail_feature_icon_2",
+        "label": "Feature 2 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 2.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_3",
+        "name": "detail_feature_icon_3",
+        "label": "Feature 3 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 3.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_4",
+        "name": "detail_feature_icon_4",
+        "label": "Feature 4 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 4.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_5",
+        "name": "detail_feature_icon_5",
+        "label": "Feature 5 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 5.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_6",
+        "name": "detail_feature_icon_6",
+        "label": "Feature 6 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 6.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_7",
+        "name": "detail_feature_icon_7",
+        "label": "Feature 7 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 7.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_8",
+        "name": "detail_feature_icon_8",
+        "label": "Feature 8 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 8.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_9",
+        "name": "detail_feature_icon_9",
+        "label": "Feature 9 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 9.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_10",
+        "name": "detail_feature_icon_10",
+        "label": "Feature 10 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 10.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_11",
+        "name": "detail_feature_icon_11",
+        "label": "Feature 11 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 11.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_12",
+        "name": "detail_feature_icon_12",
+        "label": "Feature 12 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 12.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_13",
+        "name": "detail_feature_icon_13",
+        "label": "Feature 13 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 13.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_14",
+        "name": "detail_feature_icon_14",
+        "label": "Feature 14 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 14.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_15",
+        "name": "detail_feature_icon_15",
+        "label": "Feature 15 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 15.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_16",
+        "name": "detail_feature_icon_16",
+        "label": "Feature 16 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 16.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_17",
+        "name": "detail_feature_icon_17",
+        "label": "Feature 17 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 17.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_18",
+        "name": "detail_feature_icon_18",
+        "label": "Feature 18 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 18.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_19",
+        "name": "detail_feature_icon_19",
+        "label": "Feature 19 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 19.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      },
+      {
+        "key": "field_vestage_detail_feature_icon_20",
+        "name": "detail_feature_icon_20",
+        "label": "Feature 20 icon",
+        "type": "image",
+        "instructions": "Overrides the icon for line 20.",
+        "return_format": "id",
+        "preview_size": "thumbnail",
+        "mime_types": "png,jpg,jpeg,webp",
+        "wrapper": {
+          "width": "25"
+        }
+      }
+    ]
+  }
+]

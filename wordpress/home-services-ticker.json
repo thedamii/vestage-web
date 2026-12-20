@@ -1,0 +1,47 @@
+[
+  {
+    "key": "group_vestage_services_ticker",
+    "title": "Home — Services ticker",
+    "fields": [
+      {
+        "key": "field_vestage_services_ticker_4",
+        "name": "services_ticker_4",
+        "label": "Ticker phrase 4",
+        "type": "text",
+        "placeholder": "Land acquisition"
+      },
+      {
+        "key": "field_vestage_services_ticker_5",
+        "name": "services_ticker_5",
+        "label": "Ticker phrase 5",
+        "type": "text",
+        "placeholder": "Estate development"
+      },
+      {
+        "key": "field_vestage_services_ticker_6",
+        "name": "services_ticker_6",
+        "label": "Ticker phrase 6",
+        "type": "text",
+        "placeholder": "Site inspections"
+      },
+      {
+        "key": "field_vestage_services_ticker_7",
+        "name": "services_ticker_7",
+        "label": "Ticker phrase 7",
+        "type": "text",
+        "placeholder": "Payment planning"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "page",
+          "operator": "==",
+          "value": "12"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

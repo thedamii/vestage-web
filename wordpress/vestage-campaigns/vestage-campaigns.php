@@ -2,7 +2,9 @@
 /**
  * Plugin Name: Vestage Campaign Enquiries
  * Description: Private campaign entries, CRM event and campaign draft duplication.
- * Version: 1.0.0
+ * Version: 1.2.0
+ * Author: Michael Balogun
+ * Author URI: https://www.linkedin.com/in/thedamii/
  */
 defined('ABSPATH') || exit;
 
@@ -10,7 +12,8 @@ function vestage_leads_table() {
     global $wpdb;
     return $wpdb->prefix . 'vestage_enquiries';
 }
-register_activation_hook(__FILE__, function () {
+add_action('init', function () {
+    if(get_option('vestage_campaign_schema')==='2') return;
     global $wpdb;
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
     $table = vestage_leads_table();
@@ -23,11 +26,18 @@ register_activation_hook(__FILE__, function () {
         name varchar(120) NOT NULL,
         email varchar(254) NOT NULL,
         phone varchar(40) NOT NULL,
+        traffic_source varchar(160) NOT NULL DEFAULT '',
+        marketing_campaign varchar(160) NOT NULL DEFAULT '',
+        attribution text NULL,
+        estate varchar(200) NOT NULL DEFAULT '',
+        sync_status varchar(16) NOT NULL DEFAULT 'legacy',
+        attempted datetime DEFAULT NULL,
         message text NOT NULL,
         created_at datetime NOT NULL,
         PRIMARY KEY  (id),
         UNIQUE KEY request_id (request_id)
     ) $collation;");
+    if($wpdb->get_var("SHOW COLUMNS FROM $table LIKE 'sync_status'")) update_option('vestage_campaign_schema','2',false);
 });
 
 add_action('rest_api_init', function () {
@@ -53,7 +63,9 @@ function vestage_save_enquiry($request) {
     if (!$campaign || $campaign->post_type !== 'campaign' || $campaign->post_status !== 'publish') {
         return new WP_Error('campaign', 'Campaign unavailable.', array('status' => 404));
     }
-    $row = array(
+    $row = (function_exists('vestage_attribution')?vestage_attribution($data):array()) + array(
+        'sync_status'=>'pending',
+        'estate'=>sanitize_text_field(get_post_meta($campaign->ID,'campaign_estate_name',true) ?: $campaign->post_title),
         'request_id' => $data['requestId'], 'campaign_id' => $campaign->ID, 'campaign_slug' => $campaign->post_name,
         'name' => sanitize_text_field($data['name']), 'email' => sanitize_email($data['email']),
         'phone' => sanitize_text_field($data['phone']), 'message' => sanitize_textarea_field($data['message']),
@@ -84,16 +96,25 @@ function vestage_enquiries_screen() {
     if (!current_user_can('manage_options')) { wp_die('Access denied.'); }
     $page = max(1, absint($_GET['paged'] ?? 1));
     $table = vestage_leads_table();
-    $rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table ORDER BY id DESC LIMIT 26 OFFSET %d", ($page - 1) * 25));
+    $id=absint($_GET['campaign_id'] ?? 0);
+    $where=$id ? $wpdb->prepare('WHERE campaign_id=%d',$id) : '';
+    $rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM $table $where ORDER BY id DESC LIMIT 26 OFFSET %d", ($page - 1) * 25));
+    echo '<p><a href="'.esc_url(remove_query_arg(array('campaign_id','paged'))).'">All campaigns</a> · Select a campaign to filter its enquiries.</p>';
     echo '<div class="wrap"><h1>Campaign enquiries</h1><table class="widefat striped"><thead><tr>';
-    foreach (array('Received (UTC)','Campaign','Name','Email','Phone','Message') as $label) { echo '<th>' . esc_html($label) . '</th>'; }
+    foreach (array('Received (UTC)','Campaign','Name','Email','Phone','Message','Attribution','Groundhogg') as $label) { echo '<th>' . esc_html($label) . '</th>'; }
     echo '</tr></thead><tbody>';
     foreach (array_slice($rows, 0, 25) as $row) {
         echo '<tr>';
-        foreach (array('created_at','campaign_slug','name','email','phone','message') as $key) { echo '<td>' . nl2br(esc_html($row->$key)) . '</td>'; }
-        echo '</tr>';
+        foreach (array('created_at','campaign_slug','name','email','phone','message') as $key) { echo '<td>'.($key==='campaign_slug'?'<a href="'.esc_url(add_query_arg(array('campaign_id'=>$row->campaign_id,'paged'=>1))).'">'.esc_html($row->$key).'</a>':nl2br(esc_html($row->$key))).'</td>'; }
+        echo '<td>'.nl2br(esc_html(rawurldecode($row->attribution ?? ''))).'</td><td>'.esc_html($row->sync_status);
+        if(in_array($row->sync_status,array('pending','failed','sending'),true)){
+            echo '<form action="'.esc_url(admin_url('admin-post.php')).'" method="post">';
+            wp_nonce_field('vestage_campaign_retry_'.$row->id);
+            echo '<input type="hidden" name="action" value="vestage_campaign_retry"><input type="hidden" name="entry" value="'.(int)$row->id.'"><button class="button">Retry sync</button></form>';
+        }
+        echo '</td></tr>';
     }
-    if (!$rows) { echo '<tr><td colspan="6">No enquiries received.</td></tr>'; }
+    if (!$rows) { echo '<tr><td colspan="8">No enquiries received.</td></tr>'; }
     echo '</tbody></table>';
     if ($page > 1) { echo '<a href="' . esc_url(add_query_arg('paged', $page - 1)) . '">Newer entries</a> '; }
     if (count($rows) > 25) { echo '<a href="' . esc_url(add_query_arg('paged', $page + 1)) . '">Older entries</a>'; }
@@ -125,5 +146,29 @@ add_action('admin_post_vestage_copy_campaign', function () {
         foreach ($values as $value) { add_post_meta($draft, $key, wp_slash(maybe_unserialize($value))); }
     }
     wp_safe_redirect(admin_url('post.php?action=edit&post=' . $draft));
+    exit;
+});
+
+add_action('vestage_campaign_enquiry_created','vestage_sync_campaign');
+function vestage_sync_campaign($id){
+    global $wpdb;
+    $table=vestage_leads_table();
+    if(!$wpdb->query($wpdb->prepare("UPDATE $table SET sync_status='sending',attempted=UTC_TIMESTAMP() WHERE id=%d AND (sync_status IN ('pending','failed') OR (sync_status='sending' AND attempted<UTC_TIMESTAMP()-INTERVAL 10 MINUTE))",$id))) return;
+    $entry=$wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE id=%d",$id),ARRAY_A);
+    $names=preg_split('/\s+/',$entry['name'],2);
+    $entry['first_name']=$names[0];
+    $entry['last_name']=$names[1] ?? '';
+    $entry['kind']='Campaign: '.$entry['campaign_slug'];
+    try{
+        $ok=function_exists('vestage_send_note') && vestage_send_note($entry);
+    } catch(Throwable $e){$ok=false;}
+    $wpdb->update($table,array('sync_status'=>$ok?'synced':'failed'),array('id'=>$id));
+}
+add_action('admin_post_vestage_campaign_retry',function(){
+    if(!current_user_can('manage_options')) wp_die('Access denied.');
+    $id=absint($_POST['entry'] ?? 0);
+    check_admin_referer('vestage_campaign_retry_'.$id);
+    vestage_sync_campaign($id);
+    wp_safe_redirect(admin_url('edit.php?post_type=campaign&page=vestage-enquiries'));
     exit;
 });

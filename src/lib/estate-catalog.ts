@@ -1,4 +1,4 @@
-export type EstateMedia = { url: string; alt: string; placeholder?: boolean };
+export type EstateMedia = { url: string; alt: string; srcSet?: string; placeholder?: boolean };
 
 type EstatePreset = {
   id: string;

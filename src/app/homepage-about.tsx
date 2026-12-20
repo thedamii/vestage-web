@@ -1,4 +1,7 @@
 "use client";
+import Arrow from "@/app/arrow";
+import EstateImage from "@/app/estate-image";
+
 
 import { useEffect, useRef } from "react";
 import type { getHomepage } from "@/lib/homepage";
@@ -29,8 +32,7 @@ export default function HomepageAbout({ content }: { content: AboutContent }) {
         <figure className={styles.portrait}>
           <div className={styles.aperture}>
             {/* The photograph can come from the WordPress Media Library. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={content.image.url} alt={content.image.alt} loading="lazy" width={800} height={1000} />
+            <EstateImage image={content.image} sizes="(max-width:720px) 95vw, 45vw" />
           </div>
           {content.image.placeholder && <figcaption>Architectural concept</figcaption>}
         </figure>
@@ -39,7 +41,7 @@ export default function HomepageAbout({ content }: { content: AboutContent }) {
           <h2 id="about-feature-heading">{content.title}{content.accent && <> <em>{content.accent}</em></>}</h2>
           <p className={styles.summary}>{content.summary}</p>
           {content.button && <a className={styles.link} href={content.button.href}>
-            {content.button.label}<span aria-hidden="true">↗</span>
+            {content.button.label}<span aria-hidden="true"><Arrow diagonal/></span>
           </a>}
         </div>
       </div>

@@ -1,0 +1,53 @@
+[
+  {
+    "key": "group_vestage_seo",
+    "title": "Search and sharing",
+    "fields": [
+      {
+        "key": "field_vestage_vestage_seo_title",
+        "label": "SEO title",
+        "name": "vestage_seo_title",
+        "type": "text"
+      },
+      {
+        "key": "field_vestage_vestage_seo_description",
+        "label": "Search description",
+        "name": "vestage_seo_description",
+        "type": "textarea"
+      },
+      {
+        "key": "field_vestage_vestage_seo_image",
+        "label": "Sharing image",
+        "name": "vestage_seo_image",
+        "type": "image",
+        "return_format": "id",
+        "preview_size": "medium"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "page"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "post"
+        }
+      ],
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "campaign"
+        }
+      ]
+    ],
+    "active": true,
+    "show_in_rest": 1
+  }
+]

@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Arrow from "@/app/arrow";
 import { sharedHref } from "@/lib/shared-href";
+import SocialLinks from "./social-links";
 import BrandLogo from "./brand-logo";
 import EstateImage from "./estate-image";
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
@@ -12,9 +13,11 @@ type HeaderContent = Awaited<ReturnType<typeof getHomepage>>["header"];
 
 function subscribeToScroll(update: () => void) {
   window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("scrollend", update);
   window.addEventListener("pageshow", update);
   return () => {
     window.removeEventListener("scroll", update);
+    window.removeEventListener("scrollend", update);
     window.removeEventListener("pageshow", update);
   };
 }
@@ -24,7 +27,7 @@ const HEADER_SCROLL_THRESHOLD = 20;
 const headerStyle = { "--header-scroll-threshold": `${HEADER_SCROLL_THRESHOLD}px` } as CSSProperties;
 const readScrollState = () => window.scrollY >= HEADER_SCROLL_THRESHOLD ? "true" : "false";
 
-export default function HomepageHeader({ header, onPortfolio = false }: { header: HeaderContent; onPortfolio?: boolean }) {
+export default function HomepageHeader({ header, solidTop = false, onPortfolio = false, darkHero = !onPortfolio }: { header: HeaderContent; solidTop?: boolean; onPortfolio?: boolean; darkHero?: boolean }) {
   const scrolled = useSyncExternalStore(subscribeToScroll, readScrollState, () => "pending");
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -80,12 +83,12 @@ export default function HomepageHeader({ header, onPortfolio = false }: { header
   }, [menuOpen]);
 
   return (
-    <header ref={headerRef} className={styles.header} style={headerStyle} data-frosted={onPortfolio ? "true" : scrolled}>
+    <header ref={headerRef} className={styles.header} style={headerStyle} data-solid-top={solidTop} data-frosted={scrolled} data-dark-hero={darkHero}>
       <div className={styles.headerInner}>
-        <Link href="/" className={styles.wordmark} aria-label={`${header.wordmark} home`} onClick={() => setMenuOpen(false)}>
+        <a href={menu.home.href} data-site-home="" className={styles.wordmark} aria-label={`${header.wordmark} home`} onClick={() => setMenuOpen(false)}>
           <BrandLogo src={header.logo} className={styles.darkLogo} />
           <BrandLogo src={header.heroLogo} className={styles.lightLogo} />
-        </Link>
+        </a>
         <button ref={toggleRef} className={styles.menuToggle} type="button"
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen} aria-controls="homepage-navigation"
@@ -136,14 +139,14 @@ export default function HomepageHeader({ header, onPortfolio = false }: { header
             <div className={styles.estateFlyout} ref={flyoutRef}>
               <div className={styles.estatePanel}>
                 <div className={styles.estateMenuLinks}>
-                  {header.estateLinks.map((link, i) => (
+                  {header.estateLinks.slice(0, 4).map((link, i) => (
                     <a key={i} href={sharedHref(link.href, onPortfolio)} className={styles.estateTile}>
                       <span className={styles.estateThumb} aria-hidden="true">
-                        {link.image ? <EstateImage image={{ url: link.image, alt: "" }} sizes="64px" />
+                        {link.image ? <EstateImage image={{ url: link.image, srcSet: link.srcSet, alt: "" }} sizes="64px" />
                           : link.label.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("")}
                       </span>
                       <span className={styles.estateText}>
-                        <strong><i aria-hidden="true" data-unavailable={/sold\s*out|unavailable/i.test(link.status)} />{link.label}</strong>
+                        <strong><i aria-hidden="true" data-stock={link.availability} />{link.label}</strong>
                         {link.status && <span className="sr-only">{link.status}. </span>}
                         <small>{link.summary}</small>
                       </span>
@@ -152,13 +155,14 @@ export default function HomepageHeader({ header, onPortfolio = false }: { header
                 </div>
                 <div className={styles.estateMenuFooter}>
                   <span>{header.estateNote}</span>
-                  {header.collection && <a href={sharedHref(header.collection.href, onPortfolio)}>{header.collection.label} <span aria-hidden="true">→</span></a>}
+                  {header.collection && <a href={sharedHref(header.collection.href, onPortfolio)}>{header.collection.label} <span aria-hidden="true"><Arrow/></span></a>}
                 </div>
               </div>
             </div>
           </details>
           {[menu.portfolio, menu.blog, menu.contact].map(link => <a key={link.label} href={sharedHref(link.href, onPortfolio)}>{link.label}</a>)}
-          <a href={menu.cta.href} className={styles.headerButton}>{menu.cta.label}<span aria-hidden="true">↗</span></a>
+          <a href={menu.cta.href} className={styles.headerButton}>{menu.cta.label}<span aria-hidden="true"><Arrow diagonal/></span></a>
+          <div className={styles.mobileSocial}><SocialLinks links={header.socials} /></div>
         </nav>
       </div>
     </header>
